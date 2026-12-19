@@ -42,7 +42,7 @@ name" lesson, proven with a stopwatch.
 
 ## Setup
 
-This project uses **uv**. Why uv here: the **Microsoft Agent Framework** GA wheels publish for **Python 3.10 - 3.13 only**, and `uv` reads the pinned **`.python-version` (3.13)** to build the virtual environment on the right interpreter automatically, so the wheels install even when your system default is Python 3.14.
+This lesson uses Microsoft Agent Framework and requires Python 3.11–3.13. `uv` reads the pinned `.python-version` (3.13) to choose the interpreter for this lesson even if your system uses a different Python version.
 
 PowerShell 7:
 

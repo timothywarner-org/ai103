@@ -42,7 +42,7 @@ uv run python m07_prompt_demo.py --dry-run  # print the plan; call nothing
 
 The `# %%` cell markers let you run one beat at a time in the VS Code Interactive Window while you narrate.
 
-> Note: the Node.js `node-demo/` skeleton is superseded by `m07_prompt_demo.py`.
+For the optional Node.js example, use Node 22+ and run `npm ci` in `node-demo/`. Set `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_KEY`, and `AZURE_OPENAI_DEPLOYMENT` for an Azure chat model deployment, then run `node generate.js "Your prompt"`. Set `OPENAI_API_VERSION` if your resource needs a different API version. The main Python lesson uses Azure CLI authentication.
 
 ---
 Part of the [AI-103 course repository](https://github.com/timothywarner-org/ai103) by Tim Warner.

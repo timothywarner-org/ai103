@@ -7,7 +7,7 @@ requires-python = ">=3.10,<3.14"
 dependencies = [
     "azure-identity>=1.19.0",
     "azure-search-documents>=11.5.2",
-    "openai>=1.109.0",
+    "openai>=3.74.1",
     "python-dotenv>=1.0.0",
 ]
 

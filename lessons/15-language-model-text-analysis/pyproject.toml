@@ -10,7 +10,7 @@ dependencies = [
     # Chat + structured outputs on the Foundry /openai/v1 surface. Plain OpenAI
     # client, NOT AzureOpenAI: AzureOpenAI appends an api-version query
     # parameter and the v1 path rejects it.
-    "openai>=1.68.0",
+    "openai>=3.74.1",
 
     # AzureCliCredential. Keyless everywhere; there is no API key in this lesson.
     "azure-identity>=1.19.0",

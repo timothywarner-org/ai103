@@ -85,7 +85,7 @@ See the [learning and dependency review](./docs/learning-and-dependencies.md) fo
 | **Azure subscription** | Every demo calls real Azure services | [Free account](https://azure.microsoft.com/free/) |
 | **Azure CLI** | The demos authenticate as your `az login` identity | [Install](https://learn.microsoft.com/cli/azure/install-azure-cli) |
 | **uv** | Runs the Python lessons. No `pip`, no manual venvs | [Install](https://docs.astral.sh/uv/getting-started/installation/) |
-| **Node.js 20+** | Only for the standalone apps in `lesson-demo-apps/` | [Install](https://nodejs.org) |
+| **Node.js 22+** | For the optional Node lesson demos and standalone JavaScript apps | [Install](https://nodejs.org) |
 
 ### Get running in five minutes
 
@@ -105,8 +105,7 @@ uv run python m01_agent_demo.py
 and its own `.env.example`. You `cd` into a lesson, `uv sync`, and run. There is no
 repo-wide install step and nothing to configure at the root.
 
-**There are no API keys in this course.** Demos authenticate with `az login` through
-`AzureCliCredential`. If a lesson asks you for a key, that is a bug — please open an issue.
+**The main Python lessons use Azure CLI authentication.** Run `az login` so the demos can use `AzureCliCredential`. Some optional Node examples read service keys from a local `.env` file.
 
 ### Build the Azure environment
 

@@ -6,9 +6,8 @@
   "scripts": {
     "start": "node app.js sample.jpg"
   },
-  "dependencies": {
-    "@azure/cognitiveservices-customvision-prediction": "^7.0.0",
-    "@azure/ms-rest-js": "^2.3.2",
-    "dotenv": "^16.5.0"
+  "dependencies": {},
+  "engines": {
+    "node": ">=22"
   }
 }

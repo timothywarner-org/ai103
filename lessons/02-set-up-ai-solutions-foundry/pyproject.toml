@@ -11,10 +11,10 @@ dependencies = [
     # Keyless auth for BOTH Azure planes.
     "azure-identity>=1.19.0",
     # CONTROL plane -- create/configure/delete the model deployment (SKU, version pin, RAI policy).
-    "azure-mgmt-cognitiveservices>=13.5.0",
+    "azure-mgmt-cognitiveservices>=15.0.0",
     # DATA plane -- read deployments and call the model with an OpenAI-compatible client.
-    "azure-ai-projects>=2.0.0",
-    "openai>=1.75.0",
+    "azure-ai-projects>=2.12.1",
+    "openai>=3.74.1",
     # Convenience: load .env locally (real env vars / pipeline secrets-less auth still work).
     "python-dotenv>=1.0.0",
 ]

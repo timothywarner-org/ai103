@@ -6,8 +6,8 @@ readme = "README.md"
 requires-python = ">=3.10,<3.14"
 dependencies = [
     "azure-identity>=1.19.0",       # keyless auth (AzureCliCredential -> Entra ID)
-    "azure-ai-projects>=2.0.0b2",   # AIProjectClient, get_openai_client, connections, agents
-    "openai>=1.109.0",              # the client get_openai_client() returns
+    "azure-ai-projects>=2.12.1",   # AIProjectClient, get_openai_client, connections, agents
+    "openai>=3.74.1",              # the client get_openai_client() returns
     "python-dotenv>=1.0.0",
 ]
 

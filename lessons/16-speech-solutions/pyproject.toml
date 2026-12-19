@@ -10,7 +10,7 @@ dependencies = [
     # Chat completions, including the input_audio content part in Beat 3.
     # Plain OpenAI client, NOT AzureOpenAI: AzureOpenAI appends an api-version
     # query parameter and the /v1 path rejects it.
-    "openai>=1.68.0",
+    "openai>=3.74.1",
     # AzureCliCredential. Keyless everywhere; no API key in this lesson.
     "azure-identity>=1.19.0",
     # load_dotenv(override=True), so a stale shell var cannot shadow .env

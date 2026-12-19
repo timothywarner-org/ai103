@@ -3,13 +3,13 @@ name = "ai103-lesson13-multimodal"
 version = "1.0.0"
 description = "AI-103 Lesson 13 demo assets - multimodal understanding workflows (vision chat + Azure Content Understanding)"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [{ name = "Tim Warner" }]
 
 dependencies = [
     # Azure OpenAI vision chat. We use the PLAIN OpenAI client against the
     # /openai/v1 surface, not AzureOpenAI - see README for why.
-    "openai>=1.68.0",
+    "openai>=3.74.1",
 
     # Content Understanding SDK. Went GA targeting API version 2025-11-01 and
     # ships built-in long-running-operation pollers, which we rely on.
@@ -26,7 +26,7 @@ dependencies = [
 
     # Local image inspection: dimensions and size validation before we spend
     # tokens on an image the service would reject anyway.
-    "pillow>=10.4.0",
+    "pillow>=13.0.0",
 ]
 
 [project.optional-dependencies]

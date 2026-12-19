@@ -43,7 +43,7 @@ the runtime is the services working.
 | Video deployment | `sora-2`, version `2025-12-08`, GlobalStandard, rate limit `count: 9 / 60 s` |
 | Auth | `AzureCliCredential`, token audience `https://ai.azure.com/.default` |
 | Client | plain `OpenAI` (never `AzureOpenAI` -- it appends `api-version`, which `/v1` rejects) |
-| Python | 3.13 via `uv`; `openai==2.53.0`, `pillow==12.3.0`, `azure-identity==1.25.3`, `c2pa-python==0.37.6` |
+| Python | 3.13 via `uv`; `openai==3.74.1`, `pillow==13.0.0`, `azure-identity==1.27.1`, `c2pa-python==0.39.2` |
 | Project `proj-agents` | **Not used by this lesson.** It is an L10/L11 thing. |
 | **Beat 1 endpoint** | `https://aif-ai103-l11-gcn5uizgywfac.cognitiveservices.azure.com` |
 | Beat 1 auth | `AzureCliCredential`, audience `https://cognitiveservices.azure.com/.default` |

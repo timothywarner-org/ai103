@@ -1,16 +1,25 @@
-require('dotenv').config();
-const { OpenAIClient, AzureKeyCredential } = require('@azure/openai');
-
-const endpoint = process.env.AZURE_OPENAI_ENDPOINT;
-const key = process.env.AZURE_OPENAI_KEY;
-const deployment = process.env.AZURE_OPENAI_DEPLOYMENT;
-
-const client = new OpenAIClient(endpoint, new AzureKeyCredential(key));
-const prompt = process.argv.slice(2).join(' ') || 'Tell me a joke.';
+if (require('node:fs').existsSync('.env')) process.loadEnvFile();
+const { AzureOpenAI } = require('openai');
 
 async function main() {
-  const result = await client.getCompletions(deployment, prompt, { temperature: 0.2 });
-  console.log(result.choices[0].text.trim());
+  const endpoint = process.env.AZURE_OPENAI_ENDPOINT;
+  const apiKey = process.env.AZURE_OPENAI_KEY;
+  const deployment = process.env.AZURE_OPENAI_DEPLOYMENT;
+  const apiVersion = process.env.OPENAI_API_VERSION || '2024-10-21';
+  if (!endpoint || !apiKey || !deployment) {
+    throw new Error('Set AZURE_OPENAI_ENDPOINT, AZURE_OPENAI_KEY, and AZURE_OPENAI_DEPLOYMENT.');
+  }
+
+  const client = new AzureOpenAI({ endpoint, apiKey, deployment, apiVersion });
+  const prompt = process.argv.slice(2).join(' ') || 'Tell me a joke.';
+  const result = await client.chat.completions.create({
+    model: deployment,
+    messages: [{ role: 'user', content: prompt }],
+  });
+  console.log(result.choices[0]?.message.content?.trim() ?? '');
 }
 
-main().catch(console.error);
+main().catch(error => {
+  console.error(error.message);
+  process.exitCode = 1;
+});

@@ -1,4 +1,4 @@
-require('dotenv').config();
+if (require('node:fs').existsSync('.env')) process.loadEnvFile();
 const { BotFrameworkAdapter } = require('botbuilder');
 const restify = require('restify');
 

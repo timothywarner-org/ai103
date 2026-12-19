@@ -3,14 +3,14 @@ name = "ai103-lesson14-responsible-multimodal"
 version = "1.0.0"
 description = "AI-103 Lesson 14 demo assets - responsible AI for multimodal content (image filters, indirect prompt injection, visual policy)"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [{ name = "Tim Warner" }]
 
 dependencies = [
     # Vision chat on the Foundry /openai/v1 surface. Plain OpenAI client, NOT
     # AzureOpenAI - AzureOpenAI appends an api-version query parameter and the
     # v1 path rejects it.
-    "openai>=1.68.0",
+    "openai>=3.74.1",
 
     # AzureCliCredential + get_bearer_token_provider. Keyless everywhere. There
     # is no API key anywhere in this lesson and that is deliberate.
@@ -21,7 +21,7 @@ dependencies = [
 
     # Generating the demo images and stamping the disclosure watermark in
     # m14_visual_policy.py --apply-watermark.
-    "pillow>=10.4.0",
+    "pillow>=13.0.0",
 ]
 
 # NOTE ON WHAT IS *NOT* HERE: azure-ai-contentsafety.

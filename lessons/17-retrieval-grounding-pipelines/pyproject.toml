@@ -3,7 +3,7 @@ name = "ai103-lesson17-retrieval-grounding-pipelines"
 version = "1.0.0"
 description = "AI-103 Lesson 17 demo assets - retrieval and grounding pipelines on Azure AI Search"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [{ name = "Tim Warner" }]
 
 dependencies = [
@@ -20,13 +20,13 @@ dependencies = [
     # assets/make_assets.py renders the "scanned" addendum page. Pillow is a
     # BUILD-TIME dependency for the fixture, not a runtime dependency of any
     # beat. The PNG it produces is committed, so a fresh clone never needs it.
-    "pillow>=10.0.0",
+    "pillow>=13.0.0",
     # Beat 3b. Objective 5 says "agent tools" literally, so the demo builds a
     # real Agent over FoundryChatClient and registers the knowledge base as a
     # function tool, rather than calling chat/completions and narrating the
     # word "agent" over it. The framework owns the tool loop; the retrieve
     # body stays visible inside the tool, where the JSON is still the lesson.
-    "agent-framework-foundry>=1.11.0",
+    "agent-framework-foundry>=2.1.0",
 ]
 
 # DELIBERATELY NOT HERE: azure-search-documents.
