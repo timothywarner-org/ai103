@@ -12,6 +12,7 @@ let selected = null;
 let displayedPosition = null;
 let clockOffset = 0;
 let noteSkill;
+let archiveId;
 let lastMessage = "";
 
 async function api(path, data) {
@@ -85,7 +86,12 @@ function renderProgress() {
       card.append(element("p", passed ? "Target met" : "Below session target", passed ? "good-text" : "secondary"));
       const review = element("button", "Review answers", "quiet");
       review.addEventListener("click", () => openSession(result.id));
-      card.append(review);
+      const archive = element("button", "Archive result", "quiet");
+      archive.addEventListener("click", () => {
+        archiveId = result.id;
+        $("archive-dialog").showModal();
+      });
+      card.append(review, archive);
     } else {
       card.append(element("p", "Awaiting completion", "secondary"));
     }
@@ -103,6 +109,17 @@ function renderProgress() {
     rows.append(row);
   }
   panel.append(rows);
+  if (overview.archived_assessments.length) {
+    const archive = element("section", undefined, "practice-history");
+    archive.append(element("h3", "Archived assessments"));
+    for (const result of overview.archived_assessments) {
+      const date = new Date(result.finished * 1000).toLocaleDateString();
+      const review = element("button", names[result.mode] + " · " + percent(result) + "% · " + date, "resume");
+      review.addEventListener("click", () => openSession(result.id));
+      archive.append(review);
+    }
+    panel.append(archive);
+  }
   if (overview.recent_practice.length) {
     const history = element("section", undefined, "practice-history");
     history.append(element("h3", "Recent practice"));
@@ -114,6 +131,28 @@ function renderProgress() {
     }
     panel.append(history);
   }
+}
+
+function renderAssessmentControls() {
+  const mode = $("assessment").value;
+  const isAssessment = tab === "assessment";
+  const result = overview.results[mode];
+  const active = overview.active.some((item) => item.mode === mode);
+  const fresh = overview.fresh_assessments[mode];
+  const hasBaseline = overview.results.baseline || overview.archived_assessments.some((item) => item.mode === "baseline");
+  const needsBaseline = mode === "checkpoint" && !hasBaseline;
+  $("retake").hidden = !isAssessment || !result || !fresh;
+  $("assessment-status").hidden = !isAssessment;
+  if (!isAssessment) {
+    $("start").disabled = false;
+    return;
+  }
+  $("start").firstChild.textContent = result ? "Review result " : active ? "Resume set " : "Start set ";
+  $("start").disabled = Boolean(needsBaseline || (!result && !active && !fresh));
+  $("assessment-status").textContent = needsBaseline ? "Finish the baseline before starting the checkpoint." :
+    result && fresh ? "A fresh form is available. Retaking archives your current result." :
+    !fresh && !active ? "No complete fresh form remains for this assessment." :
+    "Scored sets use 20 questions and reveal explanations after submission.";
 }
 
 function renderLobby() {
@@ -170,6 +209,7 @@ function renderLobby() {
     });
     skills.append(button);
   }
+  renderAssessmentControls();
   if (tab === "progress") renderProgress();
 }
 
@@ -386,6 +426,7 @@ $("setup-form").addEventListener("submit", (event) => {
     const mode = tab === "assessment" ? $("assessment").value : tab;
     await showSession(await api("start", {
       mode,
+      retake: event.submitter === $("retake"),
       skill: $("skill").value,
       level: $("level").value,
       count: Number($("count").value),
@@ -402,6 +443,17 @@ $("target").addEventListener("change", () => {
   });
 });
 $("timer-mode").addEventListener("change", () => { $("minutes-field").hidden = $("timer-mode").value !== "down"; });
+$("assessment").addEventListener("change", renderAssessmentControls);
+$("archive-close").addEventListener("click", () => $("archive-dialog").close());
+$("archive-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  run(async () => {
+    overview = await api("archive", { id: archiveId });
+    $("archive-dialog").close();
+    renderLobby();
+    alertMessage("Result archived.");
+  });
+});
 for (const name of tabs) $(name + "-tab").addEventListener("click", () => switchTab(name));
 $("back").addEventListener("click", () => switchTab(tab));
 $("shortcut-help").addEventListener("click", () => $("help-dialog").showModal());

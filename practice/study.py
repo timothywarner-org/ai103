@@ -42,8 +42,6 @@ CREATE TABLE IF NOT EXISTS sessions (
     requested INTEGER NOT NULL,
     target INTEGER NOT NULL
 );
-CREATE UNIQUE INDEX IF NOT EXISTS assessment_once
-    ON sessions(mode) WHERE mode IN ('baseline','checkpoint');
 CREATE TABLE IF NOT EXISTS items (
     session_id TEXT NOT NULL REFERENCES sessions(id),
     position INTEGER NOT NULL,
@@ -77,7 +75,6 @@ CREATE TABLE IF NOT EXISTS events (
     details TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS answers_by_skill ON items(skill, answered_at);
-PRAGMA user_version=1;
 """
 
 
@@ -86,9 +83,9 @@ class UserError(Exception):
 
 
 def validate_bank():
-    expected = {"practice": 24, "baseline": 20, "checkpoint": 20}
     families = set()
-    counts = dict.fromkeys(expected, 0)
+    counts = {"practice": 0, "baseline": 0, "checkpoint": 0}
+    retake_counts = {}
     for item in QUESTIONS:
         assert item["family"] not in families, item["id"]
         assert item["skill"] in SKILLS and item["level"] in LEVELS, item["id"]
@@ -96,8 +93,14 @@ def validate_bank():
         assert 0 <= item["answer"] < 4 and item["explanation"], item["id"]
         assert item["pool"] != "practice" or item["hint"], item["id"]
         families.add(item["family"])
-        counts[item["pool"]] += 1
-    assert counts == expected, counts
+        if item["pool"] == "retake":
+            form = item["form"]
+            assert isinstance(form, str) and form, item["id"]
+            retake_counts[form] = retake_counts.get(form, 0) + 1
+        else:
+            counts[item["pool"]] += 1
+    assert counts["practice"] >= 24 and counts["baseline"] == counts["checkpoint"] == 20, counts
+    assert retake_counts and all(count == 20 for count in retake_counts.values()), retake_counts
 
 
 def connect():
@@ -112,10 +115,20 @@ def initialize():
     DATA.mkdir(parents=True, exist_ok=True)
     with closing(connect()) as db:
         version = db.execute("PRAGMA user_version").fetchone()[0]
-        if version > 1:
+        if version > 2:
             raise RuntimeError("This study database requires a newer version of the app.")
         db.execute("PRAGMA journal_mode=WAL")
         db.executescript(SCHEMA)
+        db.execute("BEGIN IMMEDIATE")
+        if "archived" not in {row["name"] for row in db.execute("PRAGMA table_info(sessions)")}:
+            db.execute("ALTER TABLE sessions ADD COLUMN archived REAL")
+        db.execute("DROP INDEX IF EXISTS assessment_once")
+        db.execute(
+            """CREATE UNIQUE INDEX IF NOT EXISTS active_assessment
+               ON sessions(mode) WHERE mode IN ('baseline','checkpoint') AND archived IS NULL"""
+        )
+        db.execute("PRAGMA user_version=2")
+        db.commit()
     LOG.info("startup", extra={"details": {"bank_version": BANK["version"], "questions": len(QUESTIONS)}})
 
 
@@ -159,8 +172,9 @@ def get_items(db, sid):
 
 def recent_by_skill(db, skill):
     return db.execute(
-        """SELECT correct,hinted FROM items WHERE skill=? AND status='answered'
-           ORDER BY answered_at DESC, session_id, position LIMIT 3""",
+        """SELECT i.correct,i.hinted FROM items i JOIN sessions s ON i.session_id=s.id
+           WHERE i.skill=? AND i.status='answered' AND s.archived IS NULL
+           ORDER BY i.answered_at DESC, i.session_id, i.position LIMIT 3""",
         (skill,),
     ).fetchall()
 
@@ -188,11 +202,27 @@ def shown_families(db):
     return {row[0] for row in db.execute("SELECT family FROM items WHERE status <> 'unseen'")}
 
 
+def fresh_assessment_questions(db, mode):
+    assigned = {row[0] for row in db.execute(
+        """SELECT i.family FROM items i JOIN sessions s ON i.session_id=s.id
+           WHERE s.mode IN ('baseline','checkpoint')"""
+    )}
+    forms = {mode: []}
+    for item in QUESTIONS:
+        if item["pool"] == mode:
+            forms[mode].append(item)
+        elif item["pool"] == "retake":
+            forms.setdefault(("retake", item["form"]), []).append(item)
+    for candidates in forms.values():
+        if all(item["family"] not in assigned for item in candidates):
+            random.shuffle(candidates)
+            return candidates
+    return []
+
+
 def choose_questions(db, mode, skill, level, count):
     if mode in ASSESSMENTS:
-        candidates = [item for item in QUESTIONS if item["pool"] == mode]
-        random.shuffle(candidates)
-        return candidates
+        return fresh_assessment_questions(db, mode)
 
     progress = skill_progress(db)
     exposed = shown_families(db)
@@ -241,17 +271,27 @@ def start(db, data):
     if mode == "checkpoint":
         require(db.execute("SELECT 1 FROM sessions WHERE mode='baseline' AND finished IS NOT NULL").fetchone(),
                 "Finish the baseline before starting the checkpoint.")
+    previous = None
+    retake = data.get("retake") is True
     if mode in ASSESSMENTS:
-        previous = db.execute("SELECT id FROM sessions WHERE mode=?", (mode,)).fetchone()
-        if previous:
+        previous = db.execute(
+            "SELECT * FROM sessions WHERE mode=? AND archived IS NULL", (mode,),
+        ).fetchone()
+        if previous and not retake:
             return previous["id"]
+        require(not previous or previous["finished"] is not None, "Finish the active set before starting a retake.")
     skill = data.get("skill", "all")
     level = data.get("level", "all")
     require(skill in ("all", *SKILLS) and level in ("all", *LEVELS), "Choose a skill and difficulty.")
     count = 20 if mode in ASSESSMENTS else data.get("count", 5)
     require(count in (5, 10, 20), "Choose 5, 10, or 20 questions.")
     questions = choose_questions(db, mode, skill, level, count)
-    require(questions, "No fresh or due questions match those filters. Try another skill or level.")
+    if mode in ASSESSMENTS:
+        require(questions, "No complete fresh assessment remains. Add a reviewed form before retaking.")
+        if previous:
+            archive_assessment(db, previous["id"])
+    else:
+        require(questions, "No fresh or due questions match those filters. Try another skill or level.")
     sid = uuid.uuid4().hex
     now = time.time()
     db.execute(
@@ -262,7 +302,7 @@ def start(db, data):
     for position, item in enumerate(questions):
         insert_item(db, sid, position, item)
     db.execute("UPDATE items SET status='seen' WHERE session_id=? AND position=0", (sid,))
-    event(db, "session_started", sid, mode=mode, skill=skill, level=level, timer=timer, requested=count, available=len(questions))
+    event(db, "session_started", sid, mode=mode, skill=skill, level=level, timer=timer, requested=count, available=len(questions), retake=retake)
     return sid
 
 
@@ -456,16 +496,29 @@ def session_view(db, sid):
     }
 
 
+def archive_assessment(db, sid):
+    row = get_session(db, sid)
+    require(row["mode"] in ASSESSMENTS and row["finished"] is not None, "Only completed assessments can be archived.")
+    if row["archived"] is None:
+        db.execute("UPDATE sessions SET archived=? WHERE id=?", (time.time(), sid))
+        event(db, "assessment_archived", sid, mode=row["mode"])
+
+
+def assessment_result(db, row):
+    items = get_items(db, row["id"])
+    return {
+        "id": row["id"], "mode": row["mode"], "finished": row["finished"], "target": row["target"], **summary(items),
+        "skills": {skill: summary([item for item in items if item["skill"] == skill]) for skill in SKILLS},
+    }
+
+
 def overview(db):
-    assessment_results = {}
-    for mode in ASSESSMENTS:
-        row = db.execute("SELECT * FROM sessions WHERE mode=?", (mode,)).fetchone()
-        if row and row["finished"] is not None:
-            items = get_items(db, row["id"])
-            assessment_results[mode] = {
-                "id": row["id"], "finished": row["finished"], "target": row["target"], **summary(items),
-                "skills": {skill: summary([item for item in items if item["skill"] == skill]) for skill in SKILLS},
-            }
+    assessments = db.execute(
+        """SELECT * FROM sessions WHERE mode IN ('baseline','checkpoint') AND finished IS NOT NULL
+           ORDER BY finished DESC"""
+    ).fetchall()
+    assessment_results = {row["mode"]: assessment_result(db, row) for row in assessments if row["archived"] is None}
+    archived = [assessment_result(db, row) for row in assessments if row["archived"] is not None]
     active = [dict(row) for row in db.execute("SELECT * FROM sessions WHERE finished IS NULL ORDER BY started DESC")]
     recent_practice = [
         {"id": row["id"], "mode": row["mode"], "finished": row["finished"], **summary(get_items(db, row["id"]))}
@@ -479,6 +532,8 @@ def overview(db):
         "skills": skill_progress(db),
         "active": active,
         "results": assessment_results,
+        "fresh_assessments": {mode: bool(fresh_assessment_questions(db, mode)) for mode in ASSESSMENTS},
+        "archived_assessments": archived,
         "recent_practice": recent_practice,
     }
 

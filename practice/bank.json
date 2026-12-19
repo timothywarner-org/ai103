@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "skills": {
     "strategy": {
       "label": "Search strategy",
@@ -1190,6 +1190,386 @@
       "explanation": "A required lookup and evidence gate bind generation to the retrieved case data.",
       "hint": "",
       "misconception": "required"
+    },
+    {
+      "id": "r-service-ticket",
+      "family": "service-ticket",
+      "skill": "strategy",
+      "level": "foundation",
+      "pool": "retake",
+      "prompt": "An internal support page is indexed under ticket ID HD-729. A user enters that ID exactly. Which search signal directly uses the ID?",
+      "choices": [
+        "Lexical matching",
+        "Response length",
+        "Image similarity",
+        "Language model temperature"
+      ],
+      "answer": 0,
+      "explanation": "Keyword retrieval directly matches indexed terms. Use a field and analyzer suited to IDs.",
+      "hint": "",
+      "misconception": "lexical",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-appliance-codes",
+      "family": "appliance-codes",
+      "skill": "strategy",
+      "level": "applied",
+      "pool": "retake",
+      "prompt": "A repair portal must find exact appliance model numbers and support symptom descriptions that use different wording from the manual. Which retrieval mode combines both signals?",
+      "choices": [
+        "Hybrid search",
+        "Vector search alone",
+        "Keyword search alone",
+        "Reranking the output after answer generation"
+      ],
+      "answer": 0,
+      "explanation": "Hybrid search combines lexical matches and vector similarity.",
+      "hint": "",
+      "misconception": "combine",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-replacement-filter",
+      "family": "replacement-filter",
+      "skill": "strategy",
+      "level": "challenge",
+      "pool": "retake",
+      "prompt": "An exact filter SKU never turns up in vector results, although the index contains it. Users also search by descriptions such as 'high-flow replacement'. What change addresses both needs?",
+      "choices": [
+        "Add a lexical query alongside the vector query",
+        "Increase answer length",
+        "Keep vector candidates and change their citation style",
+        "Only rerank the same vector candidates"
+      ],
+      "answer": 0,
+      "explanation": "The lexical query can recover the SKU while the vector query still retrieves results by meaning.",
+      "hint": "",
+      "misconception": "candidates",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-parking-benefit",
+      "family": "parking-benefit",
+      "skill": "strategy",
+      "level": "applied",
+      "pool": "retake",
+      "prompt": "The question asks about 'getting money back for the garage'. A benefits guide uses 'parking reimbursement'. Which signal helps retrieve that passage despite the mismatch?",
+      "choices": [
+        "Vector similarity",
+        "Exact sentence matching",
+        "Sorting by modification date",
+        "A longer generation prompt"
+      ],
+      "answer": 0,
+      "explanation": "Vector similarity can retrieve related concepts expressed with different words.",
+      "hint": "",
+      "misconception": "semantic",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-training-chunk",
+      "family": "training-chunk",
+      "skill": "indexing",
+      "level": "foundation",
+      "pool": "retake",
+      "prompt": "An index contains handbook text and needs vector retrieval. What must be created for each searchable passage?",
+      "choices": [
+        "A numeric embedding",
+        "A response citation",
+        "A model completion",
+        "An OCR bounding box for every word"
+      ],
+      "answer": 0,
+      "explanation": "The vector field stores an embedding used to compare the passage to the query.",
+      "hint": "",
+      "misconception": "vectors",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-scanned-checklist",
+      "family": "scanned-checklist",
+      "skill": "indexing",
+      "level": "applied",
+      "pool": "retake",
+      "prompt": "The search index has filenames for scanned inspection checklists, but none of the text visible inside them. What pipeline step is missing or failing?",
+      "choices": [
+        "OCR and inclusion of recognized text in the index",
+        "Chat prompt injection of filenames",
+        "Search response pagination",
+        "Semantic reranking of filenames"
+      ],
+      "answer": 0,
+      "explanation": "OCR turns text visible in the image into text that can become searchable content.",
+      "hint": "",
+      "misconception": "ocr",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-permit-exception",
+      "family": "permit-exception",
+      "skill": "indexing",
+      "level": "challenge",
+      "pool": "retake",
+      "prompt": "Search returns a permit requirement but repeatedly misses the exception directly below it. The source parser split the paragraphs across chunks. What should you evaluate?",
+      "choices": [
+        "Chunk using section boundaries or add overlap",
+        "Switch the chat UI theme",
+        "Remove the exception from the corpus",
+        "Double the response timeout"
+      ],
+      "answer": 0,
+      "explanation": "A boundary or overlap change can preserve the rule and its exception within retrievable context.",
+      "hint": "",
+      "misconception": "boundary",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-benefit-bulletin",
+      "family": "benefit-bulletin",
+      "skill": "indexing",
+      "level": "applied",
+      "pool": "retake",
+      "prompt": "A new benefits bulletin exists in source storage but cannot be found by its document key. Which evidence helps locate the gap?",
+      "choices": [
+        "Indexer run details and the indexed document record",
+        "Final answer length",
+        "Chat message styling",
+        "Per-user session duration"
+      ],
+      "answer": 0,
+      "explanation": "Trace the source through ingestion and verify whether indexing produced the expected document.",
+      "hint": "",
+      "misconception": "freshness",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-independent-candidates",
+      "family": "independent-candidates",
+      "skill": "ranking",
+      "level": "applied",
+      "pool": "retake",
+      "prompt": "The best answer is in a document outside a search shortlist. What step is needed before a semantic reranker can promote it?",
+      "choices": [
+        "Improve retrieval so the document enters the candidate set",
+        "Ask the output model to cite the missing document",
+        "Increase the answer token limit",
+        "Change the display order after generation"
+      ],
+      "answer": 0,
+      "explanation": "Reranking can reorder retrieved results. The missing document must first be eligible.",
+      "hint": "",
+      "misconception": "rerank",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-training-benchmark",
+      "family": "training-benchmark",
+      "skill": "ranking",
+      "level": "challenge",
+      "pool": "retake",
+      "prompt": "You are evaluating whether adding a vector branch improves an employee help search. What is the cleanest comparison?",
+      "choices": [
+        "Run the same queries against the same corpus with fixed relevance judgments",
+        "Change the corpus in the hybrid run",
+        "Compare only the length of model answers",
+        "Use different topics for the two runs"
+      ],
+      "answer": 0,
+      "explanation": "Control queries, documents, and relevance labels so differences reflect retrieval behavior.",
+      "hint": "",
+      "misconception": "compare",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-top-six",
+      "family": "top-six",
+      "skill": "ranking",
+      "level": "foundation",
+      "pool": "retake",
+      "prompt": "An app passes the top six passages to a model. Which movement most directly improves the evidence available to it?",
+      "choices": [
+        "A required passage moves from position 9 to position 4",
+        "Position 9 moves to position 7",
+        "The answer starts streaming faster",
+        "A duplicate moves from position 3 to position 2"
+      ],
+      "answer": 0,
+      "explanation": "Position 4 is inside the six passages delivered to the model.",
+      "hint": "",
+      "misconception": "topk",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-warranty-battery",
+      "family": "warranty-battery",
+      "skill": "grounding",
+      "level": "applied",
+      "pool": "retake",
+      "prompt": "A response claims every component has a two-year warranty, but the cited passage says only the battery has that term. What failed?",
+      "choices": [
+        "The claim exceeds the scope of the cited evidence",
+        "The citation succeeds because it is a real URL",
+        "A longer answer is required",
+        "The passage has to be re-embedded automatically"
+      ],
+      "answer": 0,
+      "explanation": "Grounding requires evidence for the specific claim, including which parts it covers.",
+      "hint": "",
+      "misconception": "evidence",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-missing-return-date",
+      "family": "missing-return-date",
+      "skill": "grounding",
+      "level": "challenge",
+      "pool": "retake",
+      "prompt": "Search finds rules about how returns are packaged but no date by which they must be submitted. How should the app answer a deadline question?",
+      "choices": [
+        "Say the retrieved evidence does not establish a deadline",
+        "Infer a likely deadline from similar shops",
+        "Pick the most common deadline from memory",
+        "Cite packaging rules as if they provide a date"
+      ],
+      "answer": 0,
+      "explanation": "Missing evidence should stay visible instead of being filled with assumptions.",
+      "hint": "",
+      "misconception": "abstain",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-pricing-context",
+      "family": "pricing-context",
+      "skill": "grounding",
+      "level": "foundation",
+      "pool": "retake",
+      "prompt": "A trace confirms '$35' was supplied to the model, but the answer says '$53'. What should you check first?",
+      "choices": [
+        "How the prompt and model use the evidence",
+        "Whether storage supports private links",
+        "Whether the file was ever uploaded",
+        "Whether OCR was installed"
+      ],
+      "answer": 0,
+      "explanation": "The correct value reached the model request, so investigate generation and context instructions.",
+      "hint": "",
+      "misconception": "stage",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-assembly-lost",
+      "family": "assembly-lost",
+      "skill": "diagnosis",
+      "level": "applied",
+      "pool": "retake",
+      "prompt": "The search service returns a passage that contains the requested policy, yet the answer is unsupported. What comparison shows whether the app dropped it before generation?",
+      "choices": [
+        "Compare search result IDs with the evidence IDs in the model request",
+        "Compare the front-end theme on two devices",
+        "Compare only the answer lengths",
+        "Compare two storage account names"
+      ],
+      "answer": 0,
+      "explanation": "Matching IDs across the search and prompt stages exposes evidence lost during assembly.",
+      "hint": "",
+      "misconception": "stages",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-tool-trace-confirm",
+      "family": "tool-trace-confirm",
+      "skill": "diagnosis",
+      "level": "challenge",
+      "pool": "retake",
+      "prompt": "A product assistant produces a believable answer. The team must establish that it actually called the retrieval tool. What evidence is decisive?",
+      "choices": [
+        "A trace of the tool invocation and returned results",
+        "A paragraph that sounds specific",
+        "A link that resembles the site URL",
+        "The chosen answer’s typography"
+      ],
+      "answer": 0,
+      "explanation": "An execution trace shows the action and its result directly.",
+      "hint": "",
+      "misconception": "tool",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-missed-annex",
+      "family": "missed-annex",
+      "skill": "diagnosis",
+      "level": "foundation",
+      "pool": "retake",
+      "prompt": "An ingestion job completes, but scanned annexes yield no indexed text. What should the operator inspect?",
+      "choices": [
+        "Per-document warnings, recognition output, and projected chunks",
+        "Response streaming settings",
+        "The user’s display settings",
+        "Chat session totals"
+      ],
+      "answer": 0,
+      "explanation": "Inspect intermediate outputs to see where content disappears.",
+      "hint": "",
+      "misconception": "chunks",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-application-retrieval",
+      "family": "application-retrieval",
+      "skill": "integration",
+      "level": "foundation",
+      "pool": "retake",
+      "prompt": "In a fixed retrieve-then-generate flow, what initiates the search request?",
+      "choices": [
+        "The application workflow",
+        "The answer model only if it wants to",
+        "The browser scrollbar",
+        "The indexer at the end of a chat turn"
+      ],
+      "answer": 0,
+      "explanation": "Application code controls the fixed sequence.",
+      "hint": "",
+      "misconception": "workflow",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-on-demand-datasheet",
+      "family": "on-demand-datasheet",
+      "skill": "integration",
+      "level": "applied",
+      "pool": "retake",
+      "prompt": "A conversational app should retrieve current datasheet facts when needed, but it must still handle greetings quickly. Which integration fits?",
+      "choices": [
+        "Expose search as an agent tool",
+        "Run document ingestion before every reply",
+        "Include all current and old datasheets in every prompt",
+        "Always bypass retrieval"
+      ],
+      "answer": 0,
+      "explanation": "A tool can be invoked on turns that need evidence.",
+      "hint": "",
+      "misconception": "tool",
+      "form": "retake-1"
+    },
+    {
+      "id": "r-approved-guidance",
+      "family": "approved-guidance",
+      "skill": "integration",
+      "level": "challenge",
+      "pool": "retake",
+      "prompt": "A workflow must fetch approved guidance before recommending a compliance action and stop if no evidence is found. What design enforces this?",
+      "choices": [
+        "Require retrieval in the workflow and gate the recommendation on usable results",
+        "Allow the model to choose an optional search tool",
+        "Generate advice and search afterwards",
+        "Substitute a citation from memory on failure"
+      ],
+      "answer": 0,
+      "explanation": "A required workflow step with an evidence gate ensures a recommendation depends on sourced input.",
+      "hint": "",
+      "misconception": "required",
+      "form": "retake-1"
     }
   ]
 }

@@ -81,6 +81,26 @@ class PracticeTests(unittest.TestCase):
             self.assertEqual(study.skill_progress(db)["strategy"]["note"], "Review hybrid search.")
             self.assertNotIn("Review hybrid search.", str(db.execute("SELECT details FROM events WHERE event='note_saved'").fetchone()[0]))
 
+    def test_retake_archives_previous_and_exhausted_bank_preserves_latest(self):
+        with study.transaction() as db:
+            first = study.start(db, {"mode": "baseline"})
+            study.action(db, first, {"action": "finish"})
+            second = study.start(db, {"mode": "baseline", "retake": True})
+            original = {row["family"] for row in study.get_items(db, first)}
+            retake = {row["family"] for row in study.get_items(db, second)}
+            self.assertEqual(len(retake), 20)
+            self.assertFalse(original & retake)
+            self.assertIsNotNone(study.get_session(db, first)["archived"])
+            study.action(db, second, {"action": "finish"})
+            with self.assertRaises(study.UserError):
+                study.start(db, {"mode": "baseline", "retake": True})
+            overview = study.overview(db)
+            self.assertEqual(overview["results"]["baseline"]["id"], second)
+            self.assertEqual([entry["id"] for entry in overview["archived_assessments"]], [first])
+            self.assertFalse(overview["fresh_assessments"]["baseline"])
+            checkpoint = study.start(db, {"mode": "checkpoint"})
+            self.assertFalse(retake & {row["family"] for row in study.get_items(db, checkpoint)})
+
     def test_expiry_scores_saved_assessment_choices_once(self):
         with study.transaction() as db:
             sid = study.start(db, {"mode": "baseline", "timer": "down", "minutes": 1})

@@ -137,6 +137,9 @@ class Handler(BaseHTTPRequestHandler):
                 if path == "/api/target":
                     study.set_target(db, data.get("target"))
                     return 200, study.overview(db)
+                if path == "/api/archive":
+                    study.archive_assessment(db, data.get("id"))
+                    return 200, study.overview(db)
                 if path == "/api/note":
                     study.save_note(db, data)
                     return 200, study.overview(db)

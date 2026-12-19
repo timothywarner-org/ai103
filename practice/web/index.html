@@ -49,7 +49,11 @@
               </label>
               <label id="minutes-field" hidden>Minutes <input id="minutes" type="number" min="1" max="180" value="20"></label>
             </div>
-            <button id="start" class="primary" type="submit">Start practice <span aria-hidden="true">→</span></button>
+            <div class="setup-actions">
+              <button id="start" class="primary" type="submit">Start practice <span aria-hidden="true">→</span></button>
+              <button id="retake" class="quiet" type="submit" hidden>Start fresh retake</button>
+            </div>
+            <p id="assessment-status" class="secondary" role="status" hidden></p>
           </form>
           <div id="progress" hidden></div>
         </section>
@@ -128,6 +132,13 @@
         <label for="note-body">What should you revisit?</label>
         <textarea id="note-body" rows="4" maxlength="2000"></textarea>
         <div class="dialog-actions"><button id="note-close" class="quiet" type="button">Cancel</button><button class="primary" type="submit">Save note</button></div>
+      </form>
+    </dialog>
+    <dialog id="archive-dialog">
+      <form id="archive-form">
+        <h2>Archive this result?</h2>
+        <p>Your score and answers will remain available under Archived assessments.</p>
+        <div class="dialog-actions"><button id="archive-close" class="quiet" type="button">Cancel</button><button class="primary" type="submit">Archive result</button></div>
       </form>
     </dialog>
     <dialog id="finish-dialog">
