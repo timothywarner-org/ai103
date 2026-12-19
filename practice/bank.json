@@ -1,0 +1,1195 @@
+{
+  "version": 1,
+  "skills": {
+    "strategy": {
+      "label": "Search strategy",
+      "lesson": "08",
+      "source": "lessons/08-build-generative-apps-foundry/README.md",
+      "line": 40
+    },
+    "indexing": {
+      "label": "Indexing and chunking",
+      "lesson": "17",
+      "source": "lessons/17-retrieval-grounding-pipelines/README.md",
+      "line": 27
+    },
+    "ranking": {
+      "label": "Ranking and results",
+      "lesson": "17",
+      "source": "lessons/17-retrieval-grounding-pipelines/README.md",
+      "line": 104
+    },
+    "grounding": {
+      "label": "Grounded answers",
+      "lesson": "08",
+      "source": "lessons/08-build-generative-apps-foundry/README.md",
+      "line": 43
+    },
+    "diagnosis": {
+      "label": "Pipeline diagnosis",
+      "lesson": "17",
+      "source": "lessons/17-retrieval-grounding-pipelines/README.md",
+      "line": 133
+    },
+    "integration": {
+      "label": "Retrieval integration",
+      "lesson": "17",
+      "source": "lessons/17-retrieval-grounding-pipelines/README.md",
+      "line": 125
+    }
+  },
+  "questions": [
+    {
+      "id": "p-part-number",
+      "family": "part-number",
+      "skill": "strategy",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "A support query contains the exact part number ZX-417. Which search method directly matches the literal identifier?",
+      "choices": [
+        "Keyword search",
+        "Vector similarity",
+        "Query embeddings only",
+        "Generation from a prompt"
+      ],
+      "answer": 0,
+      "explanation": "Keyword retrieval matches lexical terms. Analyzers and field configuration determine how the literal is indexed.",
+      "hint": "Look for the method that matches words or tokens.",
+      "misconception": "lexical"
+    },
+    {
+      "id": "p-product-description",
+      "family": "product-description",
+      "skill": "strategy",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "A catalog must return documents for product codes and for descriptions such as 'quiet pump for a small room'. Which search mode fits both?",
+      "choices": [
+        "Hybrid search",
+        "Vector-only search",
+        "Keyword-only search",
+        "Semantic reranking without retrieval"
+      ],
+      "answer": 0,
+      "explanation": "Hybrid search combines keyword and vector retrieval, addressing exact wording and semantic similarity.",
+      "hint": "The requirements ask for both lexical and semantic matching.",
+      "misconception": "combine"
+    },
+    {
+      "id": "p-safety-clause",
+      "family": "safety-clause",
+      "skill": "strategy",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "A vector query ranks discussion of safety high and misses a document containing a required clause ID. The query also includes a natural-language question. What change addresses both signals?",
+      "choices": [
+        "Add a keyword query alongside the vector query",
+        "Increase the model temperature",
+        "Drop the clause identifier",
+        "Rerank only the same vector candidates"
+      ],
+      "answer": 0,
+      "explanation": "Hybrid retrieval can bring in lexical matches that were absent from the vector candidate list.",
+      "hint": "A reranker can only reorder candidates it receives.",
+      "misconception": "candidates"
+    },
+    {
+      "id": "p-travel-paraphrase",
+      "family": "travel-paraphrase",
+      "skill": "strategy",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "A traveler asks about 'paying for a place to sleep'. The policy describes 'lodging reimbursement' and has no exact phrase overlap. What signal is most directly useful?",
+      "choices": [
+        "Vector similarity",
+        "An exact phrase match",
+        "A source URL filter",
+        "A larger generation token budget"
+      ],
+      "answer": 0,
+      "explanation": "Embeddings can help retrieve related passages despite different wording.",
+      "hint": "Consider a signal that compares meaning.",
+      "misconception": "semantic"
+    },
+    {
+      "id": "b-store-code",
+      "family": "store-code",
+      "skill": "strategy",
+      "level": "foundation",
+      "pool": "baseline",
+      "prompt": "A field technician searches by the incident code printed on a ticket. What retrieval method provides direct lexical matching?",
+      "choices": [
+        "Keyword search",
+        "Vector-only search",
+        "Image generation",
+        "Semantic reranking of an empty set"
+      ],
+      "answer": 0,
+      "explanation": "Keyword search uses indexed lexical terms and can match the ticket code with suitable analysis.",
+      "hint": "",
+      "misconception": "lexical"
+    },
+    {
+      "id": "b-contract-id",
+      "family": "contract-id",
+      "skill": "strategy",
+      "level": "applied",
+      "pool": "baseline",
+      "prompt": "A legal help app must match agreement IDs and understand paraphrases of clauses. Which search mode combines the relevant retrieval signals?",
+      "choices": [
+        "Hybrid search",
+        "Keyword-only search",
+        "Vector-only search",
+        "Semantic reranking alone"
+      ],
+      "answer": 0,
+      "explanation": "Hybrid queries combine full-text matches and vector similarity.",
+      "hint": "",
+      "misconception": "combine"
+    },
+    {
+      "id": "b-manual-coverage",
+      "family": "manual-coverage",
+      "skill": "strategy",
+      "level": "challenge",
+      "pool": "baseline",
+      "prompt": "A manual’s exact fault code never appears in the candidate set from vector retrieval. Increasing semantic reranking depth leaves it absent. What is the next change to try?",
+      "choices": [
+        "Add lexical retrieval for the fault code",
+        "Increase response token limit",
+        "Move the same source link to the top of the answer",
+        "Hide the candidate list"
+      ],
+      "answer": 0,
+      "explanation": "The missing document needs to enter the candidate pool before reranking can help.",
+      "hint": "",
+      "misconception": "candidates"
+    },
+    {
+      "id": "b-benefits-paraphrase",
+      "family": "benefits-paraphrase",
+      "skill": "strategy",
+      "level": "applied",
+      "pool": "baseline",
+      "prompt": "A user asks whether their employer will 'cover a course fee'. The document uses 'tuition assistance'. What search signal helps if there is little lexical overlap?",
+      "choices": [
+        "Vector similarity",
+        "A filter on the document’s upload time",
+        "Exact matching against the entire question",
+        "Sorting by document ID"
+      ],
+      "answer": 0,
+      "explanation": "Vector similarity can retrieve related meaning across paraphrases.",
+      "hint": "",
+      "misconception": "semantic"
+    },
+    {
+      "id": "c-rule-reference",
+      "family": "rule-reference",
+      "skill": "strategy",
+      "level": "foundation",
+      "pool": "checkpoint",
+      "prompt": "A compliance analyst searches for a known rule reference formatted as P-219. What retrieval signal directly uses that text?",
+      "choices": [
+        "Keyword matching",
+        "A model’s prior knowledge",
+        "Vector similarity alone",
+        "Semantic answer generation"
+      ],
+      "answer": 0,
+      "explanation": "Full-text retrieval can use the lexical reference when the field and analyzer preserve it.",
+      "hint": "",
+      "misconception": "lexical"
+    },
+    {
+      "id": "c-policy-numbers",
+      "family": "policy-numbers",
+      "skill": "strategy",
+      "level": "applied",
+      "pool": "checkpoint",
+      "prompt": "A benefits portal needs to retrieve policy numbers exactly and answer natural-language requests about eligibility. What is the best default to evaluate?",
+      "choices": [
+        "Hybrid keyword and vector search",
+        "Vector search alone",
+        "A keyword search for every word in the user’s sentence",
+        "A larger answer model"
+      ],
+      "answer": 0,
+      "explanation": "Hybrid retrieval combines both signals. Evaluate it on representative exact and semantic queries.",
+      "hint": "",
+      "misconception": "combine"
+    },
+    {
+      "id": "c-invoice-missing",
+      "family": "invoice-missing",
+      "skill": "strategy",
+      "level": "challenge",
+      "pool": "checkpoint",
+      "prompt": "Invoice AC-148 appears in the index but is absent from the vector candidates. An analyst also needs related prose on refunds. Which change could recover the missing invoice while retaining semantic candidates?",
+      "choices": [
+        "Run a keyword query and vector query together",
+        "Rerank the existing vector candidates only",
+        "Increase context length",
+        "Turn on streaming"
+      ],
+      "answer": 0,
+      "explanation": "The keyword branch can introduce a literal match and the vector branch retains semantic results.",
+      "hint": "",
+      "misconception": "candidates"
+    },
+    {
+      "id": "c-leave-paraphrase",
+      "family": "leave-paraphrase",
+      "skill": "strategy",
+      "level": "applied",
+      "pool": "checkpoint",
+      "prompt": "The query says 'time away for caring for a relative'. The handbook says 'family caregiver leave'. What helps find the passage despite wording differences?",
+      "choices": [
+        "Vector retrieval",
+        "Exact phrase matching",
+        "Sorting by file name",
+        "Retrying text generation"
+      ],
+      "answer": 0,
+      "explanation": "Vector search can surface related meanings even without exact phrase overlap.",
+      "hint": "",
+      "misconception": "semantic"
+    },
+    {
+      "id": "p-new-index",
+      "family": "new-index",
+      "skill": "indexing",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "An indexed collection will support retrieval by vector search. What should a vector field store?",
+      "choices": [
+        "Embeddings of the corresponding text chunks",
+        "The search service URL",
+        "Only the title of each file",
+        "The final chatbot answer"
+      ],
+      "answer": 0,
+      "explanation": "Vector fields store numeric embeddings used in similarity searches.",
+      "hint": "Think about what the similarity operation compares.",
+      "misconception": "vectors"
+    },
+    {
+      "id": "p-scan-body",
+      "family": "scan-body",
+      "skill": "indexing",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "Search finds a scanned policy’s title but no terms printed inside it. Which ingestion step is most relevant?",
+      "choices": [
+        "Extract image text with OCR before indexing",
+        "Increase top-k in the chatbot",
+        "Reuse the indexed title as every chunk",
+        "Switch the answer model"
+      ],
+      "answer": 0,
+      "explanation": "OCR extracts visible text from scanned images so it can be chunked and indexed.",
+      "hint": "Check how text gets out of pixels.",
+      "misconception": "ocr"
+    },
+    {
+      "id": "p-split-condition",
+      "family": "split-condition",
+      "skill": "indexing",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "A chunk contains a rule but its exception is consistently split into an adjacent chunk. Which test targets the problem?",
+      "choices": [
+        "Compare section-aware chunks or overlap on boundary-sensitive queries",
+        "Raise answer temperature",
+        "Keep only the first sentence of each page",
+        "Replace hybrid with keyword-only search"
+      ],
+      "answer": 0,
+      "explanation": "Chunk boundaries control which evidence arrives together. Compare changes against queries that require both parts.",
+      "hint": "Aim to keep the rule and exception together.",
+      "misconception": "boundary"
+    },
+    {
+      "id": "p-refresh-handbook",
+      "family": "refresh-handbook",
+      "skill": "indexing",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "A new handbook document is in storage, and search returns only old results. Which first check follows the ingestion path?",
+      "choices": [
+        "Verify indexer execution and whether the new document reached the index",
+        "Change the chatbot system prompt",
+        "Increase semantic reranker depth",
+        "Increase answer length"
+      ],
+      "answer": 0,
+      "explanation": "Storage changes must reach the search index. Check indexer status and look up the new document directly.",
+      "hint": "Follow the document from storage into the index.",
+      "misconception": "freshness"
+    },
+    {
+      "id": "b-projection-embedding",
+      "family": "projection-embedding",
+      "skill": "indexing",
+      "level": "foundation",
+      "pool": "baseline",
+      "prompt": "Which step turns each chunk of extracted text into the numeric representation used by vector retrieval?",
+      "choices": [
+        "Embedding generation",
+        "OCR",
+        "Keyword stemming",
+        "Answer citation formatting"
+      ],
+      "answer": 0,
+      "explanation": "Embedding generation encodes each text chunk as a vector.",
+      "hint": "",
+      "misconception": "vectors"
+    },
+    {
+      "id": "b-invoice-scan",
+      "family": "invoice-scan",
+      "skill": "indexing",
+      "level": "applied",
+      "pool": "baseline",
+      "prompt": "An invoice collection mostly contains scanned pages. The text extracted from the files is empty. What should the pipeline add?",
+      "choices": [
+        "OCR before chunking and indexing",
+        "A final model prompt to fill missing text",
+        "Search query expansion",
+        "More keyword synonyms"
+      ],
+      "answer": 0,
+      "explanation": "OCR creates searchable text from the scanned pages.",
+      "hint": "",
+      "misconception": "ocr"
+    },
+    {
+      "id": "b-eligibility-clause",
+      "family": "eligibility-clause",
+      "skill": "indexing",
+      "level": "challenge",
+      "pool": "baseline",
+      "prompt": "Most eligibility questions depend on conditions under a heading. Fixed-length chunks routinely separate the heading and its conditions. What change would you evaluate?",
+      "choices": [
+        "Chunk by structure and preserve the heading with its conditions",
+        "Sort chunks by size",
+        "Replace the index with generated summaries only",
+        "Run the same search with more output tokens"
+      ],
+      "answer": 0,
+      "explanation": "Structure-aware chunking can preserve the context needed to interpret each condition.",
+      "hint": "",
+      "misconception": "boundary"
+    },
+    {
+      "id": "b-delayed-blob",
+      "family": "delayed-blob",
+      "skill": "indexing",
+      "level": "applied",
+      "pool": "baseline",
+      "prompt": "A blob has a new policy revision but a direct search returns the previous revision. Which evidence is most useful to check first?",
+      "choices": [
+        "Indexer status and the indexed revision for that policy",
+        "The model’s token count",
+        "The browser version",
+        "The number of items shown in the answer"
+      ],
+      "answer": 0,
+      "explanation": "Trace the revision through the indexer to the searchable document.",
+      "hint": "",
+      "misconception": "freshness"
+    },
+    {
+      "id": "c-embedding-storage",
+      "family": "embedding-storage",
+      "skill": "indexing",
+      "level": "foundation",
+      "pool": "checkpoint",
+      "prompt": "Why include an embedding field on each searchable passage?",
+      "choices": [
+        "To compare passage and query vectors for similarity",
+        "To retain access tokens",
+        "To store the generated answer",
+        "To enable OCR on every query"
+      ],
+      "answer": 0,
+      "explanation": "Embeddings represent content for vector similarity.",
+      "hint": "",
+      "misconception": "vectors"
+    },
+    {
+      "id": "c-diagram-labels",
+      "family": "diagram-labels",
+      "skill": "indexing",
+      "level": "applied",
+      "pool": "checkpoint",
+      "prompt": "Important labels in scanned diagrams never appear in indexed chunks. What should you validate first?",
+      "choices": [
+        "Image extraction, OCR, and whether recognized text reaches the chunks",
+        "Whether the query uses streaming",
+        "Whether generation uses a larger model",
+        "Whether answer citations are numbered"
+      ],
+      "answer": 0,
+      "explanation": "Recognized image text must enter the chunking pipeline before retrieval can find it.",
+      "hint": "",
+      "misconception": "ocr"
+    },
+    {
+      "id": "c-table-footnote",
+      "family": "table-footnote",
+      "skill": "indexing",
+      "level": "challenge",
+      "pool": "checkpoint",
+      "prompt": "A segment contains a price table but the footnote that limits its use falls outside the segment. Which change best targets the missing context?",
+      "choices": [
+        "Group the table with its associated footnote during chunking",
+        "Remove all footnotes",
+        "Retrieve the price table and invent a limit",
+        "Add more answer tokens"
+      ],
+      "answer": 0,
+      "explanation": "Preserve the meaningful document structure so the rule and its qualifier can be retrieved together.",
+      "hint": "",
+      "misconception": "boundary"
+    },
+    {
+      "id": "c-sync-coverage",
+      "family": "sync-coverage",
+      "skill": "indexing",
+      "level": "applied",
+      "pool": "checkpoint",
+      "prompt": "A newly uploaded guide is visible in blob storage but a direct search by document key finds nothing. Where should troubleshooting start?",
+      "choices": [
+        "Check the indexer run and the resulting index entries",
+        "Tune the generation prompt",
+        "Change the order of chat messages",
+        "Lower response temperature"
+      ],
+      "answer": 0,
+      "explanation": "The direct lookup points to ingestion or projection before answer generation.",
+      "hint": "",
+      "misconception": "freshness"
+    },
+    {
+      "id": "p-ranking-vs-query",
+      "family": "ranking-vs-query",
+      "skill": "ranking",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "What does semantic reranking do to a set of search results?",
+      "choices": [
+        "Reorders eligible retrieved candidates using semantic relevance",
+        "Creates chunks in storage",
+        "Adds all unindexed documents to results",
+        "Generates a new embedding model"
+      ],
+      "answer": 0,
+      "explanation": "Reranking operates on candidates retrieved by the search stage.",
+      "hint": "Think about what a second ranking stage receives.",
+      "misconception": "rerank"
+    },
+    {
+      "id": "p-retrieval-comparison",
+      "family": "retrieval-comparison",
+      "skill": "ranking",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "Which comparison best tests whether hybrid retrieval helps on existing exact and paraphrase queries?",
+      "choices": [
+        "Use the same corpus and queries, and compare the relevance of returned passages",
+        "Change the dataset and query set for every search mode",
+        "Compare only answer lengths",
+        "Use one query and one search mode"
+      ],
+      "answer": 0,
+      "explanation": "Keep corpus and queries fixed to isolate the effect of the retrieval mode.",
+      "hint": "Hold other variables steady.",
+      "misconception": "compare"
+    },
+    {
+      "id": "p-relevant-below",
+      "family": "relevant-below",
+      "skill": "ranking",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "A relevant passage appears at rank 12, but only the first 5 passages reach the answer model. Which measure shows whether a change improves this handoff?",
+      "choices": [
+        "How often the relevant passage appears in the first 5",
+        "Total size of the source corpus",
+        "How long the final answer is",
+        "The number of user accounts"
+      ],
+      "answer": 0,
+      "explanation": "A relevance-at-k measure aligns with the context budget.",
+      "hint": "Measure results the answer model can actually see.",
+      "misconception": "topk"
+    },
+    {
+      "id": "p-ranking-fields",
+      "family": "ranking-fields",
+      "skill": "ranking",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "A semantic configuration uses a document title and content fields. What matters most when selecting the content field?",
+      "choices": [
+        "It contains descriptive searchable text relevant to the user’s query",
+        "It is the longest numeric field",
+        "It contains a service secret",
+        "It has the shortest field name"
+      ],
+      "answer": 0,
+      "explanation": "Semantic ranking needs meaningful searchable text to compare with the query.",
+      "hint": "Choose a field that describes the document.",
+      "misconception": "field"
+    },
+    {
+      "id": "b-ranking-gap",
+      "family": "ranking-gap",
+      "skill": "ranking",
+      "level": "applied",
+      "pool": "baseline",
+      "prompt": "A relevant result was never retrieved. Can semantic reranking alone add it to the candidate set?",
+      "choices": [
+        "No, first improve initial retrieval",
+        "Yes, it automatically searches other indexes",
+        "Yes, when answer temperature is zero",
+        "Yes, if the answer uses citations"
+      ],
+      "answer": 0,
+      "explanation": "Reranking changes order within the candidates it receives.",
+      "hint": "",
+      "misconception": "rerank"
+    },
+    {
+      "id": "b-same-qrels",
+      "family": "same-qrels",
+      "skill": "ranking",
+      "level": "challenge",
+      "pool": "baseline",
+      "prompt": "Which experiment best isolates whether a search configuration improves retrieval quality?",
+      "choices": [
+        "Run identical queries over the same index and compare against the same relevance labels",
+        "Compare a new index and new queries against older answer times",
+        "Compare a single generated answer",
+        "Measure deployment cost only"
+      ],
+      "answer": 0,
+      "explanation": "A controlled comparison reuses the same queries, corpus and relevance judgments.",
+      "hint": "",
+      "misconception": "compare"
+    },
+    {
+      "id": "b-context-window-k",
+      "family": "context-window-k",
+      "skill": "ranking",
+      "level": "foundation",
+      "pool": "baseline",
+      "prompt": "The model receives the top four search passages. Which result most directly indicates better evidence coverage?",
+      "choices": [
+        "More queries have a relevant passage in the top four",
+        "Answers contain more words",
+        "The search response has a larger JSON payload",
+        "More files are stored locally"
+      ],
+      "answer": 0,
+      "explanation": "Measure whether useful evidence reaches the answer model’s context.",
+      "hint": "",
+      "misconception": "topk"
+    },
+    {
+      "id": "c-reranking-archive",
+      "family": "reranking-archive",
+      "skill": "ranking",
+      "level": "applied",
+      "pool": "checkpoint",
+      "prompt": "A ranking layer receives a shortlist of help articles. What can it do by itself?",
+      "choices": [
+        "Promote a more relevant article already on the shortlist",
+        "Retrieve a missing article from an unindexed PDF",
+        "Create a missing index field",
+        "Expand the indexed corpus"
+      ],
+      "answer": 0,
+      "explanation": "Reranking can move an eligible candidate into a higher position.",
+      "hint": "",
+      "misconception": "rerank"
+    },
+    {
+      "id": "c-benchmark-desk",
+      "family": "benchmark-desk",
+      "skill": "ranking",
+      "level": "challenge",
+      "pool": "checkpoint",
+      "prompt": "A team wants to compare keyword and hybrid search on help-desk questions. Which setup gives the clearest evidence?",
+      "choices": [
+        "Same index, same queries and labels, compare ranked passages",
+        "Different tickets for each mode and compare response length",
+        "Try just one successful example",
+        "Use unrelated corpora and choose the faster response"
+      ],
+      "answer": 0,
+      "explanation": "Hold other variables constant and measure retrieval directly.",
+      "hint": "",
+      "misconception": "compare"
+    },
+    {
+      "id": "c-handbook-top-three",
+      "family": "handbook-top-three",
+      "skill": "ranking",
+      "level": "foundation",
+      "pool": "checkpoint",
+      "prompt": "Only three handbook passages enter the model context. Which result would most directly benefit grounding?",
+      "choices": [
+        "A relevant passage moves from rank 8 to rank 2",
+        "The collection shrinks by 10 files",
+        "The prompt gets shorter with the same passages",
+        "The output streams sooner"
+      ],
+      "answer": 0,
+      "explanation": "Rank 2 falls within the evidence passed to the model.",
+      "hint": "",
+      "misconception": "topk"
+    },
+    {
+      "id": "p-supported-claim",
+      "family": "supported-claim",
+      "skill": "grounding",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "The assistant gives a claim and a citation. What verifies grounding?",
+      "choices": [
+        "The cited passage supports that specific claim",
+        "The answer has a citation marker somewhere",
+        "The model sounds confident",
+        "The file name resembles the question"
+      ],
+      "answer": 0,
+      "explanation": "A citation is useful when the underlying passage actually supports the answer.",
+      "hint": "Check what the source says.",
+      "misconception": "evidence"
+    },
+    {
+      "id": "p-no-return",
+      "family": "no-return",
+      "skill": "grounding",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "A search returns no relevant material on the reimbursement limit. What should the answer do?",
+      "choices": [
+        "State that the evidence is insufficient and ask for clarification if useful",
+        "Invent a plausible limit",
+        "Cite a loosely related document as proof",
+        "Always reuse a previous answer"
+      ],
+      "answer": 0,
+      "explanation": "When supplied evidence does not establish the answer, abstain or request clarification.",
+      "hint": "Ask whether the evidence answers the question.",
+      "misconception": "abstain"
+    },
+    {
+      "id": "p-passage-present",
+      "family": "passage-present",
+      "skill": "grounding",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "The top search result contains the exact limit, and logs confirm it was passed into the model prompt. The answer gives a different amount. Where should you investigate next?",
+      "choices": [
+        "Prompt use of context and answer-generation behavior",
+        "Whether the blob exists in storage",
+        "Whether the indexer started at all",
+        "Whether the title was embedded"
+      ],
+      "answer": 0,
+      "explanation": "The evidence reached generation, so first investigate how the app uses it.",
+      "hint": "Follow the evidence to the last stage it reached.",
+      "misconception": "stage"
+    },
+    {
+      "id": "p-citation-origin",
+      "family": "citation-origin",
+      "skill": "grounding",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "Which data should be retained when passing evidence chunks to the model for citations?",
+      "choices": [
+        "Stable source identifiers and passage text",
+        "Only the chunk lengths",
+        "Only the query vector",
+        "The browser’s cookies"
+      ],
+      "answer": 0,
+      "explanation": "Source identifiers associate claims and excerpts with the underlying documents.",
+      "hint": "Think about how to trace a passage back to its source.",
+      "misconception": "citation"
+    },
+    {
+      "id": "b-refund-scope",
+      "family": "refund-scope",
+      "skill": "grounding",
+      "level": "applied",
+      "pool": "baseline",
+      "prompt": "An answer says every product is refundable, but its linked passage covers only unopened products. What failed?",
+      "choices": [
+        "The answer overgeneralized beyond its evidence",
+        "The citation is correct because the file title contains 'refund'",
+        "The answer should have been longer",
+        "The index necessarily contains no vectors"
+      ],
+      "answer": 0,
+      "explanation": "The linked passage supports a narrower claim.",
+      "hint": "",
+      "misconception": "evidence"
+    },
+    {
+      "id": "b-unsourced-days",
+      "family": "unsourced-days",
+      "skill": "grounding",
+      "level": "challenge",
+      "pool": "baseline",
+      "prompt": "Retrieved sources describe eligibility but provide no required processing time. What should the answer say about processing time?",
+      "choices": [
+        "The available sources do not establish a processing time",
+        "Give the likeliest value from memory",
+        "Pick any number and cite eligibility rules",
+        "Treat a missing number as zero days"
+      ],
+      "answer": 0,
+      "explanation": "Stating the limit of the evidence avoids unsupported claims.",
+      "hint": "",
+      "misconception": "abstain"
+    },
+    {
+      "id": "b-context-trace",
+      "family": "context-trace",
+      "skill": "grounding",
+      "level": "foundation",
+      "pool": "baseline",
+      "prompt": "A trace shows the correct policy passage in the prompt. The response contradicts it. Which stage should you inspect first?",
+      "choices": [
+        "Answer generation and context instructions",
+        "Storage upload",
+        "Text extraction",
+        "Index naming"
+      ],
+      "answer": 0,
+      "explanation": "The trace demonstrates passage delivery, narrowing the likely failure to generation.",
+      "hint": "",
+      "misconception": "stage"
+    },
+    {
+      "id": "c-regional-scope",
+      "family": "regional-scope",
+      "skill": "grounding",
+      "level": "applied",
+      "pool": "checkpoint",
+      "prompt": "The assistant cites a passage about EU coverage to claim coverage in Canada. What is the problem?",
+      "choices": [
+        "The cited evidence does not support the geographic scope of the claim",
+        "All citations are valid when they point to a real source",
+        "Canada must be in the same index",
+        "The response needs a higher temperature"
+      ],
+      "answer": 0,
+      "explanation": "The scope of the claim must match the scope of the cited evidence.",
+      "hint": "",
+      "misconception": "evidence"
+    },
+    {
+      "id": "c-unclear-approval",
+      "family": "unclear-approval",
+      "skill": "grounding",
+      "level": "challenge",
+      "pool": "checkpoint",
+      "prompt": "Search returns travel budget limits but no evidence about who approves exceptions. What reply is best supported?",
+      "choices": [
+        "Say the retrieved sources do not identify the approver",
+        "Infer the approver from the document filename",
+        "Guess the manager and cite the budget limit",
+        "Declare that exceptions are always approved"
+      ],
+      "answer": 0,
+      "explanation": "The source does not answer the approval question.",
+      "hint": "",
+      "misconception": "abstain"
+    },
+    {
+      "id": "c-wrong-date",
+      "family": "wrong-date",
+      "skill": "grounding",
+      "level": "foundation",
+      "pool": "checkpoint",
+      "prompt": "The exact deadline appears in the text sent to the model, yet the response reports a different date. What stage is most useful to inspect next?",
+      "choices": [
+        "How the answer prompt and model use supplied evidence",
+        "OCR initialization",
+        "Vector field dimensions",
+        "Storage directory layout"
+      ],
+      "answer": 0,
+      "explanation": "The correct text already reached the prompt. Examine generation and prompt assembly behavior.",
+      "hint": "",
+      "misconception": "stage"
+    },
+    {
+      "id": "p-trace-chain",
+      "family": "trace-chain",
+      "skill": "diagnosis",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "What is a useful first step when a grounding answer is wrong?",
+      "choices": [
+        "Inspect the retrieved passages and the evidence passed into the prompt",
+        "Raise generation temperature immediately",
+        "Replace all source documents",
+        "Assume the user’s question is flawed"
+      ],
+      "answer": 0,
+      "explanation": "Trace the stages to locate where the evidence was lost or misused.",
+      "hint": "Start by checking evidence before changing settings.",
+      "misconception": "stages"
+    },
+    {
+      "id": "p-silent-tool",
+      "family": "silent-tool",
+      "skill": "diagnosis",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "An agent gives a plausible cited answer, but the trace shows zero retrieval tool invocations. What can you conclude?",
+      "choices": [
+        "The answer alone does not demonstrate that the retrieval tool ran",
+        "The retrieval tool ran because the answer looks right",
+        "The index was definitely empty",
+        "The semantic ranker definitely failed"
+      ],
+      "answer": 0,
+      "explanation": "Tool invocation telemetry is the direct evidence for execution.",
+      "hint": "Use execution evidence to distinguish answers that look alike.",
+      "misconception": "tool"
+    },
+    {
+      "id": "p-indexer-warnings",
+      "family": "indexer-warnings",
+      "skill": "diagnosis",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "An indexer reports success but important chunks are missing. What check narrows the issue?",
+      "choices": [
+        "Inspect warnings and compare indexed chunk contents with expected source sections",
+        "Check only the overall success flag",
+        "Increase chatbot context length",
+        "Sort the final answers by date"
+      ],
+      "answer": 0,
+      "explanation": "A success summary can coexist with skipped content or incomplete extraction.",
+      "hint": "Inspect intermediate output, not only the overall status.",
+      "misconception": "chunks"
+    },
+    {
+      "id": "p-empty-filter",
+      "family": "empty-filter",
+      "skill": "diagnosis",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "A restrictive metadata filter produces zero results. Removing it returns the expected passage. What diagnosis fits?",
+      "choices": [
+        "The filter or stored metadata excludes the desired passage",
+        "The model failed to cite the passage",
+        "The passage has no embedding by definition",
+        "OCR must have failed"
+      ],
+      "answer": 0,
+      "explanation": "The controlled comparison isolates the filter or its indexed values.",
+      "hint": "Look at the only condition that changed.",
+      "misconception": "filter"
+    },
+    {
+      "id": "b-trace-stages",
+      "family": "trace-stages",
+      "skill": "diagnosis",
+      "level": "applied",
+      "pool": "baseline",
+      "prompt": "The assistant cannot explain a recently added policy. Which two artifacts most directly separate a search failure from a generation failure?",
+      "choices": [
+        "Search hits and the prompt evidence passed to generation",
+        "Application logo and network hostname",
+        "Answer length and retry count alone",
+        "Two differently worded user questions"
+      ],
+      "answer": 0,
+      "explanation": "Compare retrieval output against what generation actually saw.",
+      "hint": "",
+      "misconception": "stages"
+    },
+    {
+      "id": "b-agent-answer-without-call",
+      "family": "agent-answer-without-call",
+      "skill": "diagnosis",
+      "level": "challenge",
+      "pool": "baseline",
+      "prompt": "An agent answers correctly but its execution trace shows no grounding tool call. What should an evaluation record?",
+      "choices": [
+        "The answer may be correct, but the tool-use expectation failed",
+        "The trace must be wrong because the answer was correct",
+        "The grounding tool passed automatically",
+        "The index needs more storage"
+      ],
+      "answer": 0,
+      "explanation": "Answer quality and tool execution are separate evaluation criteria.",
+      "hint": "",
+      "misconception": "tool"
+    },
+    {
+      "id": "b-empty-child-docs",
+      "family": "empty-child-docs",
+      "skill": "diagnosis",
+      "level": "foundation",
+      "pool": "baseline",
+      "prompt": "The ingestion run completed, but no child chunks were created for one file. What evidence should you look at?",
+      "choices": [
+        "Per-document warnings and the extraction or projection output",
+        "Only the overall success timestamp",
+        "The chat UI’s retry count",
+        "The model’s response style"
+      ],
+      "answer": 0,
+      "explanation": "Per-document details can show where processing failed.",
+      "hint": "",
+      "misconception": "chunks"
+    },
+    {
+      "id": "c-trace-compare",
+      "family": "trace-compare",
+      "skill": "diagnosis",
+      "level": "applied",
+      "pool": "checkpoint",
+      "prompt": "A team needs to see whether evidence was lost during search or when building the model request. What should it compare?",
+      "choices": [
+        "Retrieved passage IDs and the passage IDs actually sent to the model",
+        "Two user interface themes",
+        "Only the final answer’s token count",
+        "Only the number of files in storage"
+      ],
+      "answer": 0,
+      "explanation": "Comparing IDs across stages shows whether retrieved evidence reached the prompt.",
+      "hint": "",
+      "misconception": "stages"
+    },
+    {
+      "id": "c-verified-call",
+      "family": "verified-call",
+      "skill": "diagnosis",
+      "level": "challenge",
+      "pool": "checkpoint",
+      "prompt": "A workflow is expected to call a search tool before answering. It gives a plausible answer with source names. What is the strongest direct evidence it used the tool?",
+      "choices": [
+        "A trace span showing the search tool call and returned results",
+        "Plausible wording in the answer",
+        "Any footnote marker",
+        "A low model temperature"
+      ],
+      "answer": 0,
+      "explanation": "Execution telemetry proves the call more directly than answer appearance.",
+      "hint": "",
+      "misconception": "tool"
+    },
+    {
+      "id": "c-scan-warnings",
+      "family": "scan-warnings",
+      "skill": "diagnosis",
+      "level": "foundation",
+      "pool": "checkpoint",
+      "prompt": "A batch indexer says the run succeeded. Pages scanned as images produce no useful child text. What is the next useful observation?",
+      "choices": [
+        "OCR output, per-document warnings, and projected chunks",
+        "The chatbot response formatting",
+        "The number of chat sessions",
+        "Whether browser caching is enabled"
+      ],
+      "answer": 0,
+      "explanation": "Inspecting the transformations reveals whether the source image became searchable text.",
+      "hint": "",
+      "misconception": "chunks"
+    },
+    {
+      "id": "p-fixed-retrieval",
+      "family": "fixed-retrieval",
+      "skill": "integration",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "What happens in the course’s hard-wired retrieval-then-prompt script?",
+      "choices": [
+        "The application retrieves before prompting on each run",
+        "The model decides whether to call retrieval",
+        "Every answer trains the index",
+        "A tool call is implicit even if no tool was defined"
+      ],
+      "answer": 0,
+      "explanation": "The application explicitly orders retrieval and generation.",
+      "hint": "Who controls the retrieval step?",
+      "misconception": "workflow"
+    },
+    {
+      "id": "p-optional-tool",
+      "family": "optional-tool",
+      "skill": "integration",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "An agent should be able to decide whether to query a source during a conversation. Which integration gives it that choice?",
+      "choices": [
+        "Expose retrieval as an agent tool",
+        "Always retrieve in the application before invoking the agent",
+        "Put all documents in a static prompt",
+        "Disable retrieval when the agent starts"
+      ],
+      "answer": 0,
+      "explanation": "A callable retrieval tool lets the agent decide when to invoke it.",
+      "hint": "Choose the path where the agent can make the call.",
+      "misconception": "tool"
+    },
+    {
+      "id": "p-require-source",
+      "family": "require-source",
+      "skill": "integration",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "For a workflow that must ground every policy decision, what design ensures retrieval runs each time?",
+      "choices": [
+        "Make retrieval an explicit required workflow step",
+        "Rely on an optional tool and hope the agent calls it",
+        "Check that the answer happens to include a link",
+        "Ask the model to remember previous retrieval"
+      ],
+      "answer": 0,
+      "explanation": "A deterministic workflow step enforces retrieval before generation.",
+      "hint": "A mandatory step must be enforced in control flow.",
+      "misconception": "required"
+    },
+    {
+      "id": "p-tool-contract",
+      "family": "tool-contract",
+      "skill": "integration",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "Which retrieval tool result best supports a grounded answer with citations?",
+      "choices": [
+        "Relevant excerpts paired with stable source IDs",
+        "Only the number of matching documents",
+        "Only the raw query embedding",
+        "Only the tool runtime"
+      ],
+      "answer": 0,
+      "explanation": "The agent needs evidence content and identifiers to ground and cite claims.",
+      "hint": "Return what the answer needs to substantiate a claim.",
+      "misconception": "contract"
+    },
+    {
+      "id": "b-choose-pattern",
+      "family": "choose-pattern",
+      "skill": "integration",
+      "level": "foundation",
+      "pool": "baseline",
+      "prompt": "Which implementation makes a retrieval call every time through its normal path?",
+      "choices": [
+        "Application code explicitly calls retrieval before generation",
+        "An agent optionally chooses a tool",
+        "The chatbot includes a generic search prompt",
+        "The UI shows a source button"
+      ],
+      "answer": 0,
+      "explanation": "An explicit call is executed as part of the application path.",
+      "hint": "",
+      "misconception": "workflow"
+    },
+    {
+      "id": "b-different-turns",
+      "family": "different-turns",
+      "skill": "integration",
+      "level": "applied",
+      "pool": "baseline",
+      "prompt": "A conversational assistant can answer greetings directly but should call search when it needs handbook facts. Which integration fits?",
+      "choices": [
+        "A retrieval tool the assistant can invoke when needed",
+        "Mandatory ingestion on every turn",
+        "A search call for every greeting and every response",
+        "A tool that returns only chunk counts"
+      ],
+      "answer": 0,
+      "explanation": "A callable tool supports conditional retrieval.",
+      "hint": "",
+      "misconception": "tool"
+    },
+    {
+      "id": "b-required-lookup",
+      "family": "required-lookup",
+      "skill": "integration",
+      "level": "challenge",
+      "pool": "baseline",
+      "prompt": "A case intake workflow must fetch source evidence before drafting any eligibility decision. How should it enforce that?",
+      "choices": [
+        "Require the lookup step and handle missing evidence before drafting",
+        "Trust that an optional search tool will always be called",
+        "Treat a confident answer as evidence",
+        "Accept a link generated from memory"
+      ],
+      "answer": 0,
+      "explanation": "Mandatory lookup and an explicit failure path enforce the requirement.",
+      "hint": "",
+      "misconception": "required"
+    },
+    {
+      "id": "c-application-order",
+      "family": "application-order",
+      "skill": "integration",
+      "level": "foundation",
+      "pool": "checkpoint",
+      "prompt": "Who decides when retrieval runs in an application with a fixed search-then-generate sequence?",
+      "choices": [
+        "The application workflow",
+        "The model independently chooses each time",
+        "The browser determines it from the answer size",
+        "The indexing job decides on each user turn"
+      ],
+      "answer": 0,
+      "explanation": "The application defines the retrieval step before the model call.",
+      "hint": "",
+      "misconception": "workflow"
+    },
+    {
+      "id": "c-support-tool",
+      "family": "support-tool",
+      "skill": "integration",
+      "level": "applied",
+      "pool": "checkpoint",
+      "prompt": "Most conversation turns are ordinary chat, but some require current indexed product details. Which integration supports on-demand lookup by the agent?",
+      "choices": [
+        "Expose the index lookup as a callable tool",
+        "Attach the entire index to every prompt",
+        "Schedule the indexer on every chat turn",
+        "Ask the answer model to cite old cached prose"
+      ],
+      "answer": 0,
+      "explanation": "A retrieval tool can be called selectively.",
+      "hint": "",
+      "misconception": "tool"
+    },
+    {
+      "id": "c-decision-gate",
+      "family": "decision-gate",
+      "skill": "integration",
+      "level": "challenge",
+      "pool": "checkpoint",
+      "prompt": "A case approval assistant must base its draft on fresh case evidence and stop if lookup fails. What flow best matches that requirement?",
+      "choices": [
+        "Enforce a retrieval step and gate generation on usable evidence",
+        "Give the agent an optional tool and skip checking execution",
+        "Generate first and add a citation later",
+        "Use old context if the lookup fails"
+      ],
+      "answer": 0,
+      "explanation": "A required lookup and evidence gate bind generation to the retrieved case data.",
+      "hint": "",
+      "misconception": "required"
+    }
+  ]
+}

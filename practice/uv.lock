@@ -1,0 +1,35 @@
+version = 1
+revision = 5
+requires-python = ">=3.11"
+
+[[package]]
+name = "ai103-practice"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "fsrs" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "fsrs", specifier = ">=6,<7" }]
+
+[[package]]
+name = "fsrs"
+version = "6.3.4"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/b0/d2/d4b869ed8fddc55c57b71241afe608612bb60f0870c4022abf987fee0ca3/fsrs-6.3.4.tar.gz", hash = "sha256:2ae58beaac16143688510a91ea1ece3ee37bcf3b5daab10b063905b5139b7719", size = 34108, upload-time = "2026-11-29T02:55:46.661Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/fc/e7/7c277fdd9265bffbfa9160ab4a757b5ee797575b2c58e595b3c2e12044f6/fsrs-6.3.4-py3-none-any.whl", hash = "sha256:53c9f3fa971cbb7cc8e16e920b7cb83720e82e9139d0b622a3954cd2444e36b1", size = 22993, upload-time = "2026-11-29T02:55:45.489Z" },
+]
+
+[[package]]
+name = "typing-extensions"
+version = "4.16.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz", hash = "sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5", size = 113555, upload-time = "2026-07-02T08:40:05.92Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl", hash = "sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8", size = 45571, upload-time = "2026-07-02T08:40:04.659Z" },
+]

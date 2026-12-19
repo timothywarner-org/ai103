@@ -78,6 +78,8 @@ particular lesson actually covers.
 
 See the [learning and dependency review](./docs/learning-and-dependencies.md) for lesson exercises, relevant assistant skills, and SDK upgrade notes.
 
+Try [AI-103 Practice](./practice/README.md) for a local interactive pilot covering Lessons 08 and 17. It includes adaptive review, keyboard shortcuts, and two independent checkpoints.
+
 ### What you need first
 
 | Tool | Why | Get it |

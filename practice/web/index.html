@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-103 Practice</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="AI-103 Practice home"><span class="brand-mark">AI</span><span>AI-103 Practice</span></a>
+    <nav aria-label="Main navigation">
+      <button id="practice-tab" type="button" class="nav-button" aria-current="page">Practice</button>
+      <button id="weak-tab" type="button" class="nav-button">Weak areas</button>
+      <button id="assessment-tab" type="button" class="nav-button">Checkpoints</button>
+      <button id="progress-tab" type="button" class="nav-button">Progress</button>
+    </nav>
+    <button id="shortcut-help" class="quiet shortcuts" type="button"><kbd>?</kbd> Shortcuts</button>
+  </header>
+
+  <main>
+    <div id="message" role="status" aria-live="polite" hidden></div>
+
+    <section id="lobby" aria-labelledby="lobby-title">
+      <div class="lobby-heading">
+        <div><p class="eyebrow">Lessons 08 + 17</p><h1 id="lobby-title">Retrieval &amp; grounding</h1></div>
+        <label class="target">Practice target <span><input id="target" aria-label="Practice target percent" type="number" min="1" max="100" value="85">%</span></label>
+      </div>
+      <div class="lobby-layout">
+        <section class="sheet setup" aria-labelledby="setup-title">
+          <p class="eyebrow" id="setup-kicker">Study session</p>
+          <h2 id="setup-title">Start practice</h2>
+          <p id="setup-description">Choose a skill and answer a short set at your own pace.</p>
+          <form id="setup-form">
+            <div class="fields">
+              <label class="practice-field">Skill <select id="skill"><option value="all">All skills</option></select></label>
+              <label class="practice-field">Difficulty
+                <select id="level"><option value="all">Any level</option><option value="foundation">Foundation</option><option value="applied">Applied</option><option value="challenge">Challenge</option></select>
+              </label>
+              <label class="practice-field">Questions
+                <select id="count"><option value="5">5 questions</option><option value="10">10 questions</option><option value="20">20 questions</option></select>
+              </label>
+              <label id="assessment-field" hidden>Set
+                <select id="assessment"><option value="baseline">Baseline · 20 questions</option><option value="checkpoint">Checkpoint · 20 questions</option></select>
+              </label>
+              <label>Timer
+                <select id="timer-mode"><option value="none">Untimed</option><option value="up">Count up</option><option value="down">Countdown</option></select>
+              </label>
+              <label id="minutes-field" hidden>Minutes <input id="minutes" type="number" min="1" max="180" value="20"></label>
+            </div>
+            <button id="start" class="primary" type="submit">Start practice <span aria-hidden="true">→</span></button>
+          </form>
+          <div id="progress" hidden></div>
+        </section>
+
+        <aside class="sheet sidebar" aria-labelledby="sidebar-title">
+          <p class="eyebrow">Study queue</p>
+          <h2 id="sidebar-title">Your next steps</h2>
+          <div id="active-sessions"></div>
+          <div id="skill-list"></div>
+          <details id="diagnostics">
+            <summary>Diagnostics</summary>
+            <p id="health">Open to check the question bank and local database.</p>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <section id="workspace" hidden aria-labelledby="question-title">
+      <div class="workspace-top">
+        <button id="back" class="quiet" type="button">← Sessions</button>
+        <p id="session-label" class="eyebrow"></p>
+        <div class="view-controls"><span id="timer" aria-label="Session timer"></span><label><input id="compact" type="checkbox"> Compact</label><button id="finish-now" type="button" class="quiet">Submit set</button></div>
+      </div>
+      <div class="workspace-layout">
+        <article class="sheet question">
+          <div class="question-meta"><span id="question-count"></span><span id="question-skill"></span><span id="question-level"></span></div>
+          <h1 id="question-title" tabindex="-1"></h1>
+          <div id="choices" role="group" aria-label="Answer choices">
+            <button class="choice" type="button" data-choice="0"><kbd>1</kbd><span></span></button>
+            <button class="choice" type="button" data-choice="1"><kbd>2</kbd><span></span></button>
+            <button class="choice" type="button" data-choice="2"><kbd>3</kbd><span></span></button>
+            <button class="choice" type="button" data-choice="3"><kbd>4</kbd><span></span></button>
+          </div>
+        </article>
+        <aside class="sheet question-sidebar">
+          <div class="navigator">
+            <p class="eyebrow">Question navigator</p>
+            <div id="question-nav"></div>
+            <p id="nav-status" class="secondary"></p>
+          </div>
+          <section id="feedback" aria-live="polite">
+            <p id="feedback-label" class="eyebrow">Feedback</p>
+            <p id="feedback-text">Select your answer to begin.</p>
+            <a id="lesson-link" target="_blank" rel="noopener">Open lesson notes ↗</a>
+          </section>
+        </aside>
+      </div>
+      <div id="actions" class="action-bar" aria-label="Question controls">
+        <div class="action-group">
+          <button id="hint" type="button" class="quiet">Hint <kbd>H</kbd></button>
+          <button id="note" type="button" class="quiet">Note <kbd>M</kbd></button>
+          <button id="skip" type="button" class="quiet">Skip <kbd>S</kbd></button>
+        </div>
+        <div class="action-group">
+          <button id="previous" type="button" class="quiet" aria-label="Previous question">← <span>Previous</span></button>
+          <button id="next" type="button" class="quiet" aria-label="Next question"><span>Next</span> →</button>
+          <button id="check" class="primary" type="button">Check answer <kbd>↵</kbd></button>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="help-dialog">
+      <h2>Keyboard shortcuts</h2>
+      <dl>
+        <dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>Select an answer</dd>
+        <dt><kbd>Enter</kbd></dt><dd>Check, save, or continue</dd>
+        <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous or next question</dd>
+        <dt><kbd>H</kbd> <kbd>M</kbd> <kbd>S</kbd></dt><dd>Hint, note, or skip</dd>
+        <dt><kbd>?</kbd></dt><dd>Show shortcuts</dd>
+      </dl>
+      <form method="dialog"><button class="primary" autofocus>Done</button></form>
+    </dialog>
+    <dialog id="note-dialog">
+      <form id="note-form">
+        <h2 id="note-title">Study note</h2>
+        <label for="note-body">What should you revisit?</label>
+        <textarea id="note-body" rows="4" maxlength="2000"></textarea>
+        <div class="dialog-actions"><button id="note-close" class="quiet" type="button">Cancel</button><button class="primary" type="submit">Save note</button></div>
+      </form>
+    </dialog>
+    <dialog id="finish-dialog">
+      <form id="finish-form">
+        <h2>Submit this set?</h2>
+        <p id="finish-detail"></p>
+        <div class="dialog-actions"><button id="finish-close" class="quiet" type="button">Keep working</button><button class="primary" type="submit">Submit set</button></div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>
