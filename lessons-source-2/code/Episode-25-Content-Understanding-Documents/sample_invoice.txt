@@ -1,0 +1,15 @@
+INVOICE #INV-2026-1184
+Date: 2026-04-15
+Due Date: 2026-05-15
+Vendor: Contoso Cloud Hardware Supplies Inc.
+Customer: John Smith, 442 Market Street, San Francisco, CA
+
+Line Items:
+1. Left-Handed Precision Screwdriver (Qty: 2, Unit Price: $14.50, Total: $29.00)
+2. Heavy Duty Hex Driver Set (Qty: 1, Unit Price: $35.00, Total: $35.00)
+3. Anti-Static Grounding Wrist Strap (Qty: 1, Unit Price: $8.50, Total: $8.50)
+
+Subtotal: $72.50
+Tax (8.5%): $6.16
+Shipping: $5.00
+Total Due: $83.66

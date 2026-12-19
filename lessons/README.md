@@ -7,6 +7,10 @@ lesson topic, e.g. `01-choose-foundry-services`).
 
 ---
 
+## Optional companion source
+
+The [26 episode guides and code samples](../lessons-source-2/guides) provide optional further reading and extension topics. See the [source comparison](../docs/source-comparison.md) for the topic map and guidance on adapting examples.
+
 ## Lesson index
 
 **Objective domain 1: Plan and manage an Azure AI solution** (25-30%)

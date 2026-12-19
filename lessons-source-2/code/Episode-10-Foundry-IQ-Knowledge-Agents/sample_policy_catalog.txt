@@ -1,0 +1,19 @@
+========================================================================
+CONTOSO OUTDOOR PRODUCT CATALOG & SPECIFICATIONS (2026 EDITION)
+========================================================================
+
+DOCUMENT REF: DOC-CONTOSO-GEAR-2026
+CLASSIFICATION: ENTERPRISE CONFIDENTIAL
+
+1. ALPINE SHIELD 4-PERSON TENT (SKU: TEN-4401)
+- Weatherproofing: Double-walled ripstop nylon with 3000mm hydrostatic head polyurethane coating.
+- Seam Sealing: Factory heat-taped seams rated for gale-force winds up to 60 mph.
+- Ventilation: Dual vestibules with bug-proof mesh venting panels.
+- Warranty: Lifetime structural warranty covering zipper and pole breakage.
+
+2. TRAILBLAZER 65L BACKPACK (SKU: PAK-9920)
+- Chassis: Ergonomic aluminum stay internal frame with micro-adjustable hip belt.
+- Material: 420D high-density waterproof ballistic nylon with integrated rain cover.
+- Hydration: Dual 3L hydration bladder sleeves with ambidextrous hose routing.
+
+========================================================================

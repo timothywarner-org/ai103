@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.16/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.16",
+  "version": "1.0.0",
+  "id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+  "packageName": "com.contoso.foundry.enterpriseagent",
+  "developer": {
+    "name": "Contoso Enterprise AI Engineering",
+    "websiteUrl": "https://contoso.com",
+    "privacyUrl": "https://contoso.com/privacy",
+    "termsOfUseUrl": "https://contoso.com/terms"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Enterprise Agent",
+    "full": "Contoso Enterprise Knowledge & Policy Agent"
+  },
+  "description": {
+    "short": "Autonomous assistant for enterprise IT and HR policies.",
+    "full": "Direct integration with Microsoft Foundry and Foundry IQ, answering employee questions with strict grounded citations."
+  },
+  "accentColor": "#0078D4",
+  "bots": [
+    {
+      "botId": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+      "scopes": ["personal", "team", "groupchat"],
+      "supportsFiles": false,
+      "isNotificationOnly": false
+    }
+  ],
+  "permissions": ["identity", "messageTeamMembers"],
+  "validDomains": ["contoso.com", "*.api.azureml.ms", "*.openai.azure.com"]
+}

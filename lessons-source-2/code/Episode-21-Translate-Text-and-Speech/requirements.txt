@@ -1,0 +1,4 @@
+azure-identity>=1.15.0
+azure-ai-translation-text>=1.0.0b1
+azure-cognitiveservices-speech>=1.35.0
+python-dotenv>=1.0.0
