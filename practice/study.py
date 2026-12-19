@@ -11,14 +11,11 @@ from pathlib import Path
 
 from fsrs import Card, Rating, Scheduler
 
-ROOT = Path(__file__).resolve().parent
+from question_bank import (ASSESSMENTS, DOMAINS, FORMS, FORM_SIZE, LEVELS, QUESTIONS, ROOT, SKILLS,
+                           VERSION, matches, validate_bank)
+
 DATA = Path(os.environ.get("AI103_PRACTICE_DATA", ROOT / ".data")).expanduser().resolve()
 DATABASE = DATA / "practice.sqlite3"
-BANK = json.loads((ROOT / "bank.json").read_text(encoding="utf-8"))
-QUESTIONS = BANK["questions"]
-SKILLS = BANK["skills"]
-LEVELS = ("foundation", "applied", "challenge")
-ASSESSMENTS = ("baseline", "checkpoint")
 SCHEDULER = Scheduler(learning_steps=(), relearning_steps=())
 LOG = logging.getLogger("ai103.practice")
 
@@ -82,27 +79,6 @@ class UserError(Exception):
     pass
 
 
-def validate_bank():
-    families = set()
-    counts = {"practice": 0, "baseline": 0, "checkpoint": 0}
-    retake_counts = {}
-    for item in QUESTIONS:
-        assert item["family"] not in families, item["id"]
-        assert item["skill"] in SKILLS and item["level"] in LEVELS, item["id"]
-        assert len(set(item["choices"])) == 4 and "" not in item["choices"], item["id"]
-        assert 0 <= item["answer"] < 4 and item["explanation"], item["id"]
-        assert item["pool"] != "practice" or item["hint"], item["id"]
-        families.add(item["family"])
-        if item["pool"] == "retake":
-            form = item["form"]
-            assert isinstance(form, str) and form, item["id"]
-            retake_counts[form] = retake_counts.get(form, 0) + 1
-        else:
-            counts[item["pool"]] += 1
-    assert counts["practice"] >= 24 and counts["baseline"] == counts["checkpoint"] == 20, counts
-    assert retake_counts and all(count == 20 for count in retake_counts.values()), retake_counts
-
-
 def connect():
     db = sqlite3.connect(DATABASE, timeout=10, isolation_level=None)
     db.row_factory = sqlite3.Row
@@ -115,21 +91,25 @@ def initialize():
     DATA.mkdir(parents=True, exist_ok=True)
     with closing(connect()) as db:
         version = db.execute("PRAGMA user_version").fetchone()[0]
-        if version > 2:
+        if version > 3:
             raise RuntimeError("This study database requires a newer version of the app.")
         db.execute("PRAGMA journal_mode=WAL")
         db.executescript(SCHEMA)
         db.execute("BEGIN IMMEDIATE")
         if "archived" not in {row["name"] for row in db.execute("PRAGMA table_info(sessions)")}:
             db.execute("ALTER TABLE sessions ADD COLUMN archived REAL")
+        columns = {row["name"] for row in db.execute("PRAGMA table_info(sessions)")}
+        if "series" not in columns:
+            db.execute("ALTER TABLE sessions ADD COLUMN series TEXT NOT NULL DEFAULT 'pilot'")
         db.execute("DROP INDEX IF EXISTS assessment_once")
+        db.execute("DROP INDEX IF EXISTS active_assessment")
         db.execute(
-            """CREATE UNIQUE INDEX IF NOT EXISTS active_assessment
-               ON sessions(mode) WHERE mode IN ('baseline','checkpoint') AND archived IS NULL"""
+            """CREATE UNIQUE INDEX IF NOT EXISTS active_assessment_by_series
+               ON sessions(series,mode) WHERE mode IN ('baseline','checkpoint') AND archived IS NULL"""
         )
-        db.execute("PRAGMA user_version=2")
+        db.execute("PRAGMA user_version=3")
         db.commit()
-    LOG.info("startup", extra={"details": {"bank_version": BANK["version"], "questions": len(QUESTIONS)}})
+    LOG.info("startup", extra={"details": {"bank_version": VERSION, "questions": len(QUESTIONS)}})
 
 
 @contextmanager
@@ -207,14 +187,10 @@ def fresh_assessment_questions(db, mode):
         """SELECT i.family FROM items i JOIN sessions s ON i.session_id=s.id
            WHERE s.mode IN ('baseline','checkpoint')"""
     )}
-    forms = {mode: []}
-    for item in QUESTIONS:
-        if item["pool"] == mode:
-            forms[mode].append(item)
-        elif item["pool"] == "retake":
-            forms.setdefault(("retake", item["form"]), []).append(item)
-    for candidates in forms.values():
-        if all(item["family"] not in assigned for item in candidates):
+    available = (mode, *(form for form in FORMS if form not in ASSESSMENTS))
+    for form in available:
+        candidates = [item for item in QUESTIONS if item["series"] == "course" and item["pool"] == form]
+        if len(candidates) == FORM_SIZE and all(item["family"] not in assigned for item in candidates):
             random.shuffle(candidates)
             return candidates
     return []
@@ -229,7 +205,7 @@ def choose_questions(db, mode, skill, level, count):
     candidates = [
         item for item in QUESTIONS
         if item["pool"] == "practice"
-        and (skill == "all" or item["skill"] == skill)
+        and matches(item["skill"], skill)
         and (level == "all" or item["level"] == level)
         and (item["family"] not in exposed or progress[item["skill"]]["due_now"])
     ]
@@ -237,8 +213,8 @@ def choose_questions(db, mode, skill, level, count):
     def priority(item):
         current = progress[item["skill"]]
         return (
-            item["family"] in exposed,
             -(current["gap"] + 2 * current["due_now"] + bool(current["note"])) if mode == "weak" else 0,
+            item["family"] in exposed,
             random.random(),
         )
 
@@ -252,7 +228,6 @@ def insert_item(db, sid, position, item):
         **item,
         "choices": [choice for _, choice in choices],
         "answer": next(index for index, (original, _) in enumerate(choices) if original == item["answer"]),
-        "bank_version": BANK["version"],
     }
     db.execute(
         """INSERT INTO items(session_id,position,question_id,family,skill,snapshot,status)
@@ -269,21 +244,21 @@ def start(db, data):
     minutes = data.get("minutes", 20)
     require(type(minutes) is int and 1 <= minutes <= 180, "Enter a time from 1 to 180 minutes.")
     if mode == "checkpoint":
-        require(db.execute("SELECT 1 FROM sessions WHERE mode='baseline' AND finished IS NOT NULL").fetchone(),
+        require(db.execute("SELECT 1 FROM sessions WHERE mode='baseline' AND finished IS NOT NULL AND series='course'").fetchone(),
                 "Finish the baseline before starting the checkpoint.")
     previous = None
     retake = data.get("retake") is True
     if mode in ASSESSMENTS:
         previous = db.execute(
-            "SELECT * FROM sessions WHERE mode=? AND archived IS NULL", (mode,),
+            "SELECT * FROM sessions WHERE mode=? AND archived IS NULL AND series='course'", (mode,),
         ).fetchone()
         if previous and not retake:
             return previous["id"]
         require(not previous or previous["finished"] is not None, "Finish the active set before starting a retake.")
     skill = data.get("skill", "all")
     level = data.get("level", "all")
-    require(skill in ("all", *SKILLS) and level in ("all", *LEVELS), "Choose a skill and difficulty.")
-    count = 20 if mode in ASSESSMENTS else data.get("count", 5)
+    require(any(matches(key, skill) for key in SKILLS) and level in ("all", *LEVELS), "Choose a skill and difficulty.")
+    count = FORM_SIZE if mode in ASSESSMENTS else data.get("count", 5)
     require(count in (5, 10, 20), "Choose 5, 10, or 20 questions.")
     questions = choose_questions(db, mode, skill, level, count)
     if mode in ASSESSMENTS:
@@ -295,8 +270,8 @@ def start(db, data):
     sid = uuid.uuid4().hex
     now = time.time()
     db.execute(
-        """INSERT INTO sessions(id,mode,skill,level,timer,started,deadline,requested,target)
-           VALUES (?,?,?,?,?,?,?,?,?)""",
+        """INSERT INTO sessions(id,mode,skill,level,timer,started,deadline,requested,target,series)
+           VALUES (?,?,?,?,?,?,?,?,?,'course')""",
         (sid, mode, skill, level, timer, now, now + minutes * 60 if timer == "down" else None, count, setting(db)),
     )
     for position, item in enumerate(questions):
@@ -507,8 +482,13 @@ def archive_assessment(db, sid):
 def assessment_result(db, row):
     items = get_items(db, row["id"])
     return {
-        "id": row["id"], "mode": row["mode"], "finished": row["finished"], "target": row["target"], **summary(items),
-        "skills": {skill: summary([item for item in items if item["skill"] == skill]) for skill in SKILLS},
+        "id": row["id"], "mode": row["mode"], "series": row["series"],
+        "finished": row["finished"], "target": row["target"], **summary(items),
+        "domains": {key: summary([item for item in items if SKILLS[item["skill"]]["domain"] == key]) for key in DOMAINS},
+        "lessons": {
+            lesson: summary([item for item in items if SKILLS[item["skill"]]["lesson"] == lesson])
+            for lesson in sorted({metadata["lesson"] for metadata in SKILLS.values()})
+        },
     }
 
 
@@ -517,8 +497,13 @@ def overview(db):
         """SELECT * FROM sessions WHERE mode IN ('baseline','checkpoint') AND finished IS NOT NULL
            ORDER BY finished DESC"""
     ).fetchall()
-    assessment_results = {row["mode"]: assessment_result(db, row) for row in assessments if row["archived"] is None}
-    archived = [assessment_result(db, row) for row in assessments if row["archived"] is not None]
+    assessment_results = {
+        row["mode"]: assessment_result(db, row)
+        for row in assessments if row["series"] == "course" and row["archived"] is None
+    }
+    archived = [
+        assessment_result(db, row) for row in assessments if row["series"] == "pilot" or row["archived"] is not None
+    ]
     active = [dict(row) for row in db.execute("SELECT * FROM sessions WHERE finished IS NULL ORDER BY started DESC")]
     recent_practice = [
         {"id": row["id"], "mode": row["mode"], "finished": row["finished"], **summary(get_items(db, row["id"]))}
@@ -530,6 +515,7 @@ def overview(db):
     return {
         "target": setting(db),
         "skills": skill_progress(db),
+        "domains": DOMAINS,
         "active": active,
         "results": assessment_results,
         "fresh_assessments": {mode: bool(fresh_assessment_questions(db, mode)) for mode in ASSESSMENTS},
@@ -567,7 +553,7 @@ def health(db):
         "database": check,
         "foreign_key_errors": foreign_key_errors,
         "schema_version": db.execute("PRAGMA user_version").fetchone()[0],
-        "bank_version": BANK["version"],
+        "bank_version": VERSION,
         "question_count": len(QUESTIONS),
         "event_count": db.execute("SELECT COUNT(*) FROM events").fetchone()[0],
     }

@@ -95,10 +95,15 @@ class Handler(BaseHTTPRequestHandler):
                 filename, content_type = ASSETS[path]
                 status = 200
                 self.reply(status, (WEB / filename).read_bytes(), content_type)
-            elif self.command == "GET" and path in ("/lesson/08", "/lesson/17"):
-                source = next(skill["source"] for skill in study.SKILLS.values() if skill["lesson"] == path[-2:])
-                status = 200
-                self.reply(status, (study.ROOT.parent / source).read_bytes(), "text/plain")
+            elif self.command == "GET" and path.startswith("/lesson/"):
+                lesson = path.removeprefix("/lesson/")
+                skill = study.SKILLS.get("lesson-" + lesson)
+                if skill is None:
+                    status = 404
+                    self.json_reply(status, {"error": "Lesson not found.", "request_id": self.request_id})
+                else:
+                    status = 200
+                    self.reply(status, (study.ROOT.parent / skill["source"]).read_bytes(), "text/plain")
             else:
                 data = self.read_json() if self.command == "POST" else {}
                 status, result = self.dispatch(path, data)

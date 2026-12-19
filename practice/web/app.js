@@ -99,22 +99,24 @@ function renderProgress() {
   }
   panel.replaceChildren(cards);
   const rows = element("div", undefined, "score-table");
-  for (const [key, skill] of Object.entries(overview.skills)) {
-    const row = element("div", undefined, "score-row");
-    row.append(element("strong", skill.label));
-    for (const mode of ["baseline", "checkpoint"]) {
-      const total = results[mode]?.skills[key];
-      row.append(element("span", total ? names[mode] + " " + total.correct + "/" + total.total : names[mode] + " —"));
-    }
-    rows.append(row);
+  rows.append(element("h3", "Exam domains"));
+  for (const [key, domain] of Object.entries(overview.domains)) {
+    rows.append(scoreRow(domain.label, "domains", key));
   }
   panel.append(rows);
+  const lessonScores = element("details");
+  lessonScores.append(element("summary", "Scores by lesson"));
+  for (const skill of courseLessons()) {
+    lessonScores.append(scoreRow(skill.lesson + " · " + skill.label, "lessons", skill.lesson));
+  }
+  panel.append(lessonScores);
   if (overview.archived_assessments.length) {
     const archive = element("section", undefined, "practice-history");
     archive.append(element("h3", "Archived assessments"));
     for (const result of overview.archived_assessments) {
       const date = new Date(result.finished * 1000).toLocaleDateString();
-      const review = element("button", names[result.mode] + " · " + percent(result) + "% · " + date, "resume");
+      const label = result.series === "pilot" ? "Pilot " + names[result.mode].toLowerCase() : names[result.mode];
+      const review = element("button", label + " · " + percent(result) + "% · " + date, "resume");
       review.addEventListener("click", () => openSession(result.id));
       archive.append(review);
     }
@@ -133,13 +135,41 @@ function renderProgress() {
   }
 }
 
+function courseLessons() {
+  return Object.values(overview.skills).filter((skill) => !skill.legacy)
+    .sort((left, right) => left.lesson.localeCompare(right.lesson));
+}
+
+function scoreRow(label, grouping, key) {
+  const row = element("div", undefined, "score-row");
+  row.append(element("strong", label));
+  for (const mode of ["baseline", "checkpoint"]) {
+    const result = overview.results[mode]?.[grouping][key];
+    const score = result?.total ? result.correct + "/" + result.total : "—";
+    row.append(element("span", names[mode] + " " + score));
+  }
+  return row;
+}
+
+function populateStudyAreas() {
+  for (const [domain, metadata] of Object.entries(overview.domains)) {
+    const group = element("optgroup");
+    group.label = metadata.label;
+    group.append(new Option("All lessons in this domain", "domain:" + domain));
+    for (const skill of courseLessons().filter((item) => item.domain === domain)) {
+      group.append(new Option(skill.lesson + " · " + skill.label, "lesson:" + skill.lesson));
+    }
+    $("skill").append(group);
+  }
+}
+
 function renderAssessmentControls() {
   const mode = $("assessment").value;
   const isAssessment = tab === "assessment";
   const result = overview.results[mode];
-  const active = overview.active.some((item) => item.mode === mode);
+  const active = overview.active.some((item) => item.mode === mode && item.series === "course");
   const fresh = overview.fresh_assessments[mode];
-  const hasBaseline = overview.results.baseline || overview.archived_assessments.some((item) => item.mode === "baseline");
+  const hasBaseline = overview.results.baseline || overview.archived_assessments.some((item) => item.mode === "baseline" && item.series === "course");
   const needsBaseline = mode === "checkpoint" && !hasBaseline;
   $("retake").hidden = !isAssessment || !result || !fresh;
   $("assessment-status").hidden = !isAssessment;
@@ -170,7 +200,7 @@ function renderLobby() {
     practice: ["Study session", "Start practice", "Choose a skill and answer a short set at your own pace.", "Start practice"],
     weak: ["Targeted review", "Practice weak areas", "Get fresh or due questions first for skills you missed, needed hints on, or marked with notes.", "Start targeted practice"],
     assessment: ["Independent practice", "Baseline & checkpoint", "Two separate 20-question forms. Take the baseline first, then return after practice to try the checkpoint.", "Open set"],
-    progress: ["Results", "Retrieval & grounding scores", "Scores cover Lessons 08 and 17. Each assessment shows the target you had when the set began.", ""],
+    progress: ["Results", "Course assessment scores", "Each assessment samples all five exam domains and shows your target when the set began.", ""],
   }[tab];
   $("setup-kicker").textContent = configuration[0];
   $("setup-title").textContent = configuration[1];
@@ -184,7 +214,8 @@ function renderLobby() {
   const active = $("active-sessions");
   active.replaceChildren();
   for (const item of overview.active) {
-    const button = element("button", "Resume " + names[item.mode].toLowerCase(), "resume");
+    const label = item.series === "pilot" ? "pilot " : "";
+    const button = element("button", "Resume " + label + names[item.mode].toLowerCase(), "resume");
     button.type = "button";
     button.addEventListener("click", () => openSession(item.id));
     active.append(button);
@@ -192,23 +223,25 @@ function renderLobby() {
 
   const skills = $("skill-list");
   skills.replaceChildren();
-  for (const [key, skill] of Object.entries(overview.skills)) {
+  const lessons = courseLessons().map((skill) => {
+    const evidence = Object.values(overview.skills).filter((item) => item.lesson === skill.lesson);
+    const caption = evidence.some((item) => item.gap) ? "Needs practice" :
+      evidence.some((item) => item.due_now) ? "Review due" :
+      evidence.some((item) => item.note) ? "Marked" : "";
+    return { ...skill, caption };
+  });
+  for (const skill of lessons.filter((item) => item.caption)) {
     const button = element("button", undefined, "skill-row");
-    button.append(element("span", skill.label));
-    let caption = "New";
-    if (skill.note) caption = "Marked";
-    if (skill.gap) caption = "Needs practice";
-    if (skill.due_now) caption = "Review due";
-    if (!skill.note && !skill.gap && !skill.due_now && skill.recent) caption = "Practiced";
-    button.append(element("small", caption));
+    button.append(element("span", skill.lesson + " · " + skill.label), element("small", skill.caption));
     button.addEventListener("click", () => {
-      $("skill").value = key;
-      tab = "practice";
+      $("skill").value = "lesson:" + skill.lesson;
+      tab = "weak";
       renderLobby();
-      $("level").focus();
+      $("start").focus();
     });
     skills.append(button);
   }
+  if (!skills.children.length) skills.append(element("p", "Missed answers and due reviews appear here.", "secondary"));
   renderAssessmentControls();
   if (tab === "progress") renderProgress();
 }
@@ -247,7 +280,7 @@ function renderSession() {
   $("finish-now").hidden = Boolean(finished);
   $("session-label").textContent = names[mode] + (finished ? " · Complete" : "");
   $("question-count").textContent = "Question " + (position + 1) + " of " + summary.total;
-  $("question-skill").textContent = skill.label;
+  $("question-skill").textContent = "Lesson " + skill.lesson + " · " + skill.label;
   $("question-level").textContent = question.level;
   $("question-title").textContent = question.prompt;
   choices.forEach((button, index) => {
@@ -522,11 +555,7 @@ document.addEventListener("keydown", (event) => {
 setInterval(updateTimer, 350);
 run(async () => {
   await refresh();
-  for (const [key, skill] of Object.entries(overview.skills)) {
-    const option = element("option", skill.label);
-    option.value = key;
-    $("skill").append(option);
-  }
+  populateStudyAreas();
   const compact = localStorage.getItem("ai103-compact") === "true";
   $("compact").checked = compact;
   const id = window.location.hash.match(/^#session-([a-f0-9]{32})$/)?.[1];

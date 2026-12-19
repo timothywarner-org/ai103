@@ -83,23 +83,58 @@ class PracticeTests(unittest.TestCase):
 
     def test_retake_archives_previous_and_exhausted_bank_preserves_latest(self):
         with study.transaction() as db:
-            first = study.start(db, {"mode": "baseline"})
-            study.action(db, first, {"action": "finish"})
-            second = study.start(db, {"mode": "baseline", "retake": True})
-            original = {row["family"] for row in study.get_items(db, first)}
-            retake = {row["family"] for row in study.get_items(db, second)}
-            self.assertEqual(len(retake), 20)
-            self.assertFalse(original & retake)
-            self.assertIsNotNone(study.get_session(db, first)["archived"])
-            study.action(db, second, {"action": "finish"})
+            ids = []
+            families = set()
+            for index in range(3):
+                sid = study.start(db, {"mode": "baseline", "retake": index > 0})
+                items = study.get_items(db, sid)
+                assigned = {row["family"] for row in items}
+                self.assertEqual(len(assigned), 20)
+                self.assertFalse(families & assigned)
+                self.assertEqual(len({study.SKILLS[row["skill"]]["lesson"] for row in items}), 18)
+                families.update(assigned)
+                ids.append(sid)
+                study.action(db, sid, {"action": "finish"})
             with self.assertRaises(study.UserError):
                 study.start(db, {"mode": "baseline", "retake": True})
             overview = study.overview(db)
-            self.assertEqual(overview["results"]["baseline"]["id"], second)
-            self.assertEqual([entry["id"] for entry in overview["archived_assessments"]], [first])
+            result = overview["results"]["baseline"]
+            self.assertEqual(result["id"], ids[-1])
+            self.assertEqual({key: value["total"] for key, value in result["domains"].items()},
+                             {"plan": 5, "generative": 7, "vision": 3, "text": 3, "extraction": 2})
+            self.assertEqual({entry["id"] for entry in overview["archived_assessments"]}, set(ids[:-1]))
             self.assertFalse(overview["fresh_assessments"]["baseline"])
             checkpoint = study.start(db, {"mode": "checkpoint"})
-            self.assertFalse(retake & {row["family"] for row in study.get_items(db, checkpoint)})
+            self.assertFalse(families & {row["family"] for row in study.get_items(db, checkpoint)})
+
+    def test_targeted_lesson_and_domain_filters(self):
+        with study.transaction() as db:
+            sid = study.start(db, {"mode": "practice", "skill": "lesson:16", "level": "applied"})
+            item, = study.get_items(db, sid)
+            correct = json.loads(item["snapshot"])["answer"]
+            study.action(db, sid, {"action": "answer", "position": 0, "choice": (correct + 1) % 4})
+            targeted = study.start(db, {"mode": "weak", "skill": "domain:text", "count": 5})
+            rows = study.get_items(db, targeted)
+            self.assertTrue(all(study.SKILLS[row["skill"]]["domain"] == "text" for row in rows))
+            self.assertEqual(rows[0]["skill"], "lesson-16")
+            self.assertNotEqual(rows[0]["family"], item["family"])
+
+    def test_v2_assessment_is_preserved_but_not_counted_as_course_baseline(self):
+        with study.transaction() as db:
+            sid = study.start(db, {"mode": "baseline"})
+            study.action(db, sid, {"action": "finish"})
+            db.execute("DROP INDEX active_assessment_by_series")
+            db.execute("ALTER TABLE sessions DROP COLUMN series")
+            db.execute("PRAGMA user_version=2")
+        study.initialize()
+        with study.transaction() as db:
+            self.assertEqual(study.get_session(db, sid)["series"], "pilot")
+            self.assertEqual(study.overview(db)["archived_assessments"][0]["id"], sid)
+            self.assertEqual(study.get_items(db, sid)[0]["status"], "seen")
+            self.assertNotIn("baseline", study.overview(db)["results"])
+            with self.assertRaises(study.UserError):
+                study.start(db, {"mode": "checkpoint"})
+            self.assertNotEqual(study.start(db, {"mode": "baseline"}), sid)
 
     def test_expiry_scores_saved_assessment_choices_once(self):
         with study.transaction() as db:
