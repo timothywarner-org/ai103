@@ -1,0 +1,127 @@
+{
+  "lesson": "18",
+  "label": "Document intake and extraction",
+  "domain": "extraction",
+  "source": "lessons/18-extract-content-documents/README.md",
+  "questions": [
+    {
+      "id": "l18-invoice-layout",
+      "family": "course-invoice-layout",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "Invoices include line items whose columns must stay associated with the right rows. Which extraction output helps?",
+      "choices": [
+        "Layout-aware table structure with text",
+        "A bare character count",
+        "A single unstructured topic label",
+        "An audio narration"
+      ],
+      "answer": 0,
+      "explanation": "Layout-aware extraction preserves positional and table structure needed downstream.",
+      "hint": "Which relationships disappear in plain character text?",
+      "misconception": "invoice-layout"
+    },
+    {
+      "id": "l18-unknown-total",
+      "family": "course-unknown-total",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "A scanned receipt cuts off the total. How should a structured extraction workflow represent it?",
+      "choices": [
+        "Mark the required value missing or route to review",
+        "Guess the total from a typical purchase",
+        "Copy a line item as the total",
+        "Return a random value that fits the schema"
+      ],
+      "answer": 0,
+      "explanation": "A valid output can signal missing evidence and avoid inventing a number.",
+      "hint": "Distinguish unavailable evidence from a readable value.",
+      "misconception": "unknown-total"
+    },
+    {
+      "id": "l18-agent-evidence",
+      "family": "course-agent-evidence",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "An agent pulls a policy clause from a processed PDF. What output makes the claim auditable?",
+      "choices": [
+        "Text with page or source references retained",
+        "A summary without source references",
+        "An unrelated database row count",
+        "The generated answer blended into the document"
+      ],
+      "answer": 0,
+      "explanation": "Source references let a reviewer verify the extracted clause against the original.",
+      "hint": "What lets a reader locate the passage?",
+      "misconception": "agent-evidence"
+    },
+    {
+      "id": "l18-schema-analyzer",
+      "family": "course-schema-analyzer",
+      "level": "challenge",
+      "pool": "baseline",
+      "prompt": "A business process extracts the same four fields from onboarding forms. What should the analyzer return?",
+      "choices": [
+        "A defined structured schema for those fields",
+        "Only a visual caption of the form",
+        "A bare count of pages",
+        "The source filename as every field"
+      ],
+      "answer": 0,
+      "explanation": "A task-specific schema yields consistent output for the application.",
+      "hint": "",
+      "misconception": "schema-analyzer"
+    },
+    {
+      "id": "l18-markdown-workflow",
+      "family": "course-markdown-workflow",
+      "level": "challenge",
+      "pool": "checkpoint",
+      "prompt": "Document content with headings and tables will feed downstream retrieval. Which representation helps keep meaningful structure?",
+      "choices": [
+        "Structured markdown with relevant provenance",
+        "A single whitespace-free string",
+        "An image filename alone",
+        "A model's invented summary without evidence"
+      ],
+      "answer": 0,
+      "explanation": "Markdown can preserve structure useful to chunking and reading.",
+      "hint": "",
+      "misconception": "markdown-workflow"
+    },
+    {
+      "id": "l18-mixed-pdf",
+      "family": "course-mixed-pdf",
+      "level": "challenge",
+      "pool": "retake-1",
+      "prompt": "A PDF contains text pages and scanned attachments. How should an ingestion test handle the two forms?",
+      "choices": [
+        "Verify readable text extraction and OCR output with layout for scanned pages",
+        "Assume a successful run means all attachments were readable",
+        "Use only the title page as evidence",
+        "Set generation temperature higher"
+      ],
+      "answer": 0,
+      "explanation": "Verify the actual output from each modality path in the source document.",
+      "hint": "",
+      "misconception": "mixed-pdf"
+    },
+    {
+      "id": "l18-field-verification",
+      "family": "course-field-verification",
+      "level": "challenge",
+      "pool": "retake-2",
+      "prompt": "An analyzer extracts a bank balance from a page. How can a reviewer establish it is correct?",
+      "choices": [
+        "Compare the extracted value and cited page region with the source",
+        "Check only that the output has numeric syntax",
+        "Infer truth because the model sounds confident",
+        "Accept the value if the file is large enough"
+      ],
+      "answer": 0,
+      "explanation": "Correct syntax is insufficient. The value must match the evidence on the source page.",
+      "hint": "",
+      "misconception": "field-verification"
+    }
+  ]
+}

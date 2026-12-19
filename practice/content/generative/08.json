@@ -1,0 +1,127 @@
+{
+  "lesson": "08",
+  "label": "Retrieval-augmented applications",
+  "domain": "generative",
+  "source": "lessons/08-build-generative-apps-foundry/README.md",
+  "questions": [
+    {
+      "id": "l08-stale-chat",
+      "family": "course-stale-chat",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "A weekly updated help handbook must inform a model without retraining each week. Which architecture fits?",
+      "choices": [
+        "Retrieve relevant indexed handbook passages for each question",
+        "Fine-tune the model every time a page changes",
+        "Paste the full handbook into every prompt indefinitely",
+        "Use a fixed generic system message alone"
+      ],
+      "answer": 0,
+      "explanation": "RAG grounds each answer in retrieved current material.",
+      "hint": "Choose a component that can be refreshed independently.",
+      "misconception": "stale-chat"
+    },
+    {
+      "id": "l08-context-gap",
+      "family": "course-context-gap",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "Search returns a relevant paragraph, but the prompt trace shows only unrelated passages. What should be investigated?",
+      "choices": [
+        "The application's context selection and assembly",
+        "Whether the text model can accept image input",
+        "Whether the storage account was created",
+        "The output audio format"
+      ],
+      "answer": 0,
+      "explanation": "Evidence was retrieved and then lost while building the model request.",
+      "hint": "Identify the last stage that still had the evidence.",
+      "misconception": "context-gap"
+    },
+    {
+      "id": "l08-cite-id",
+      "family": "course-cite-id",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "A user wants to verify which handbook paragraph supports an answer. What should be passed with each excerpt?",
+      "choices": [
+        "A stable source identifier and location",
+        "Only a chunk's similarity score",
+        "A random index number restarted each request",
+        "An embedding vector without the excerpt"
+      ],
+      "answer": 0,
+      "explanation": "Citations require an association between evidence and its retrievable source.",
+      "hint": "What lets the app resolve a passage after the turn ends?",
+      "misconception": "cite-id"
+    },
+    {
+      "id": "l08-rag-no-evidence",
+      "family": "course-rag-no-evidence",
+      "level": "applied",
+      "pool": "baseline",
+      "prompt": "The retrieval step returns no document that answers an eligibility question. What response behavior is appropriate?",
+      "choices": [
+        "State the evidence gap and ask for clarification if useful",
+        "Select an unrelated citation",
+        "Infer an answer from a title",
+        "Guarantee that the official answer is unknown to everyone"
+      ],
+      "answer": 0,
+      "explanation": "The app can describe its own lack of evidence without inventing a policy.",
+      "hint": "",
+      "misconception": "rag-no-evidence"
+    },
+    {
+      "id": "l08-filtered-corpus",
+      "family": "course-filtered-corpus",
+      "level": "applied",
+      "pool": "checkpoint",
+      "prompt": "A support app handles product manuals in multiple languages. The user picks French. What retrieval control can constrain evidence language?",
+      "choices": [
+        "Filter on a populated language metadata field",
+        "Set model temperature to zero",
+        "Increase the embedding dimensions",
+        "Rename the deployment"
+      ],
+      "answer": 0,
+      "explanation": "A metadata filter constrains the candidate documents when metadata is present.",
+      "hint": "",
+      "misconception": "filtered-corpus"
+    },
+    {
+      "id": "l08-reembed-update",
+      "family": "course-reembed-update",
+      "level": "applied",
+      "pool": "retake-1",
+      "prompt": "An edited help article remains stale in vector answers after the source change. What must happen for a typical precomputed-vector index?",
+      "choices": [
+        "Reprocess and update the affected chunks and embeddings",
+        "Restart the browser only",
+        "Raise the model temperature",
+        "Change the final citation style"
+      ],
+      "answer": 0,
+      "explanation": "The index must reflect the updated source text and its vector representation.",
+      "hint": "",
+      "misconception": "reembed-update"
+    },
+    {
+      "id": "l08-multiple-evidence",
+      "family": "course-multiple-evidence",
+      "level": "applied",
+      "pool": "retake-2",
+      "prompt": "Two source versions disagree. Which design helps the application give a supportable answer?",
+      "choices": [
+        "Preserve version metadata and prioritize evidence that applies to the request",
+        "Merge contradictory values into an average",
+        "Silently drop all citations",
+        "Let the model invent a newer version number"
+      ],
+      "answer": 0,
+      "explanation": "Version and applicability metadata let the app select and explain the relevant evidence.",
+      "hint": "",
+      "misconception": "multiple-evidence"
+    }
+  ]
+}

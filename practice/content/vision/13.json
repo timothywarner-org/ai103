@@ -1,0 +1,127 @@
+{
+  "lesson": "13",
+  "label": "Visual and multimodal understanding",
+  "domain": "vision",
+  "source": "lessons/13-multimodal-understanding/README.md",
+  "questions": [
+    {
+      "id": "l13-visual-evidence",
+      "family": "course-visual-evidence",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "A photo-based assistant must answer where a warning label appears. What should it use?",
+      "choices": [
+        "The supplied image and an answer grounded in visible evidence",
+        "Only the filename",
+        "Unrelated product catalog prose",
+        "Training data alone regardless of the photo"
+      ],
+      "answer": 0,
+      "explanation": "Visual grounding ties a claim to what appears in the actual image.",
+      "hint": "Find a way to inspect the image itself.",
+      "misconception": "visual-evidence"
+    },
+    {
+      "id": "l13-alt-purpose",
+      "family": "course-alt-purpose",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "A dashboard chart needs accessible alt text. Which description is most useful?",
+      "choices": [
+        "Describe the chart's purpose and main trend in context",
+        "List every background color without the data trend",
+        "Repeat the filename",
+        "Write only 'image'"
+      ],
+      "answer": 0,
+      "explanation": "Purposeful alt text conveys the equivalent information for its use.",
+      "hint": "Ask what a reader needs to learn from the chart.",
+      "misconception": "alt-purpose"
+    },
+    {
+      "id": "l13-video-timeline",
+      "family": "course-video-timeline",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "A safety reviewer must locate when a forklift enters a frame in a long video. What output is most useful?",
+      "choices": [
+        "Time-stamped segment analysis",
+        "One caption for the entire file",
+        "Only a list of the file's codecs",
+        "A translation of the title"
+      ],
+      "answer": 0,
+      "explanation": "Timestamped segments let the reviewer inspect the relevant moment.",
+      "hint": "The output must locate an event in time.",
+      "misconception": "video-timeline"
+    },
+    {
+      "id": "l13-structured-visual",
+      "family": "course-structured-visual",
+      "level": "foundation",
+      "pool": "baseline",
+      "prompt": "An inspection pipeline needs a fixed set of observable attributes from equipment photos. Which design fits downstream automation?",
+      "choices": [
+        "Configure a visual analyzer to return the defined fields",
+        "Ask for arbitrary prose and assume the wording stays fixed",
+        "Store only a thumbnail",
+        "Use text translation on the filename"
+      ],
+      "answer": 0,
+      "explanation": "A structured analyzer provides fields tied to the task.",
+      "hint": "",
+      "misconception": "structured-visual"
+    },
+    {
+      "id": "l13-region-detection",
+      "family": "course-region-detection",
+      "level": "foundation",
+      "pool": "checkpoint",
+      "prompt": "An inspection system must identify which parts of an image contain a damaged component. What kind of output should it request?",
+      "choices": [
+        "Region or bounding information tied to the detected component",
+        "A single label for the entire image without location",
+        "The image's creation year only",
+        "An audio transcription"
+      ],
+      "answer": 0,
+      "explanation": "Region information answers where a component or condition appears.",
+      "hint": "",
+      "misconception": "region-detection"
+    },
+    {
+      "id": "l13-caption-level",
+      "family": "course-caption-level",
+      "level": "foundation",
+      "pool": "retake-1",
+      "prompt": "A gallery needs a short caption and a separate extended description for complex photos. How should the application design outputs?",
+      "choices": [
+        "Use distinct instructions suited to the two purposes",
+        "Duplicate one generic title into both fields",
+        "Use only file paths for both",
+        "Infer that a longer word count always improves accessibility"
+      ],
+      "answer": 0,
+      "explanation": "Concise captions and extended descriptions have different roles.",
+      "hint": "",
+      "misconception": "caption-level"
+    },
+    {
+      "id": "l13-multi-photo",
+      "family": "course-multi-photo",
+      "level": "foundation",
+      "pool": "retake-2",
+      "prompt": "A user asks which of two photos shows a dent. What makes the output easier to verify?",
+      "choices": [
+        "Label the image inputs and reference visible evidence for the identified image",
+        "Return a generic dent description with no image ID",
+        "Use the larger file as evidence automatically",
+        "Use image creation order as proof"
+      ],
+      "answer": 0,
+      "explanation": "Stable identifiers and visible evidence make the claim traceable.",
+      "hint": "",
+      "misconception": "multi-photo"
+    }
+  ]
+}

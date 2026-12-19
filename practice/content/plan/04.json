@@ -1,0 +1,127 @@
+{
+  "lesson": "04",
+  "label": "Identity and private networking",
+  "domain": "plan",
+  "source": "lessons/04-manage-monitor-secure-ai/README.md",
+  "questions": [
+    {
+      "id": "l04-keyless-job",
+      "family": "course-keyless-job",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "An Azure-hosted worker calls Foundry without storing a key. Which approach fits?",
+      "choices": [
+        "Enable a managed identity and grant it required data-plane permissions",
+        "Put an admin key in the image",
+        "Grant subscription Owner to all developers",
+        "Use a shared password in source control"
+      ],
+      "answer": 0,
+      "explanation": "Managed identity provides credentials without embedding a secret in the app.",
+      "hint": "Separate identity creation from the role it needs.",
+      "misconception": "keyless-job"
+    },
+    {
+      "id": "l04-private-dns",
+      "family": "course-private-dns",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "A VM reaches a Foundry hostname but resolves it to a public IP after a private endpoint was added. What should the operator examine?",
+      "choices": [
+        "Private DNS records and the network link for the expected name",
+        "Inference output temperature",
+        "The model's training cutoff",
+        "The VM display resolution"
+      ],
+      "answer": 0,
+      "explanation": "Private connectivity depends on DNS resolving the service name to the intended private IP.",
+      "hint": "Trace the name lookup before changing application code.",
+      "misconception": "private-dns"
+    },
+    {
+      "id": "l04-least-role",
+      "family": "course-least-role",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "An app only needs inference. A proposal grants Contributor on the subscription. What would reduce privilege?",
+      "choices": [
+        "Give the workload identity the narrowly scoped inference role",
+        "Give every app a new subscription Owner",
+        "Keep the broad role and hide its name",
+        "Share a developer token indefinitely"
+      ],
+      "answer": 0,
+      "explanation": "Scope access to the resource and data action the app actually needs.",
+      "hint": "List which calls the runtime must perform.",
+      "misconception": "least-role"
+    },
+    {
+      "id": "l04-denied-app",
+      "family": "course-denied-app",
+      "level": "foundation",
+      "pool": "baseline",
+      "prompt": "A developer can run inference locally. The deployed app receives a forbidden response. What should be verified?",
+      "choices": [
+        "Which principal the deployed app uses and its data-plane role",
+        "The developer's theme settings",
+        "The number of model tokens requested",
+        "Whether the same prompt works on another browser"
+      ],
+      "answer": 0,
+      "explanation": "Local and deployed processes can authenticate as different principals.",
+      "hint": "",
+      "misconception": "denied-app"
+    },
+    {
+      "id": "l04-network-boundary",
+      "family": "course-network-boundary",
+      "level": "foundation",
+      "pool": "checkpoint",
+      "prompt": "Policy requires inference traffic to stay on private paths. Which pair addresses network routing and name resolution?",
+      "choices": [
+        "Private endpoint and correctly linked private DNS",
+        "A larger model and more quota",
+        "A public endpoint and a longer API key",
+        "More app replicas and streaming"
+      ],
+      "answer": 0,
+      "explanation": "The private endpoint provides a private address and private DNS makes clients use it.",
+      "hint": "",
+      "misconception": "network-boundary"
+    },
+    {
+      "id": "l04-credential-lifecycle",
+      "family": "course-credential-lifecycle",
+      "level": "foundation",
+      "pool": "retake-1",
+      "prompt": "A scheduled worker breaks whenever an employee's credential is revoked. What design reduces that dependency?",
+      "choices": [
+        "Assign access to the worker's managed identity",
+        "Make the employee an Owner",
+        "Store the employee's password in two locations",
+        "Disable expiration on a copied token"
+      ],
+      "answer": 0,
+      "explanation": "A workload identity decouples the service from employee credentials.",
+      "hint": "",
+      "misconception": "credential-lifecycle"
+    },
+    {
+      "id": "l04-role-test",
+      "family": "course-role-test",
+      "level": "foundation",
+      "pool": "retake-2",
+      "prompt": "A new role assignment has been deployed. What is the best end-to-end verification?",
+      "choices": [
+        "Make the intended inference call as the workload identity and check the result",
+        "Assume the infrastructure deployment proves access",
+        "Retry as an administrator instead",
+        "Inspect the region label"
+      ],
+      "answer": 0,
+      "explanation": "Testing the actual principal and operation verifies the required permission.",
+      "hint": "",
+      "misconception": "role-test"
+    }
+  ]
+}

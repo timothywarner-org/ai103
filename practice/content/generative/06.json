@@ -1,0 +1,161 @@
+{
+  "lesson": "06",
+  "label": "Foundry application integration",
+  "domain": "generative",
+  "source": "lessons/06-build-generative-apps-foundry/README.md",
+  "questions": [
+    {
+      "id": "l06-project-client",
+      "family": "course-project-client",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "A Python app must connect to one Foundry project and use its model deployment. What configuration identifies both?",
+      "choices": [
+        "Project endpoint and configured deployment name",
+        "Subscription display name and a prompt title",
+        "Search index name and audio codec",
+        "Tenant display name and a model's release date"
+      ],
+      "answer": 0,
+      "explanation": "The project endpoint selects the project and the deployment name selects the hosted model.",
+      "hint": "Identify the two resources the app must address.",
+      "misconception": "project-client"
+    },
+    {
+      "id": "l06-region-host",
+      "family": "course-region-host",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "A developer used the portal dashboard URL as an SDK endpoint. Requests never reach inference. What should change?",
+      "choices": [
+        "Use the project's documented API endpoint",
+        "Add a fragment to the portal URL",
+        "Increase the client timeout first",
+        "Use the source repository URL"
+      ],
+      "answer": 0,
+      "explanation": "The dashboard URL is for people, while the SDK must address the service API.",
+      "hint": "Distinguish browser navigation from API transport.",
+      "misconception": "region-host"
+    },
+    {
+      "id": "l06-typed-response",
+      "family": "course-typed-response",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "A downstream program expects JSON with required fields from a model call. How should it handle the output?",
+      "choices": [
+        "Request the expected structure and validate it before use",
+        "Parse a few successful outputs and trust future responses",
+        "Accept any prose when HTTP status is 200",
+        "Convert each response to an image"
+      ],
+      "answer": 0,
+      "explanation": "A successful request does not prove its content meets the application's contract.",
+      "hint": "Check the returned data independently of HTTP success.",
+      "misconception": "typed-response"
+    },
+    {
+      "id": "l06-deploy-name",
+      "family": "course-deploy-name",
+      "level": "challenge",
+      "pool": "baseline",
+      "prompt": "An app authenticates correctly but asks for a catalog model name where it expects a local deployment alias. What should the engineer provide?",
+      "choices": [
+        "The deployment name configured in that environment",
+        "The Azure tenant name",
+        "The project creator's account",
+        "An arbitrary friendly name used in the UI"
+      ],
+      "answer": 0,
+      "explanation": "Inference routing needs the name of the provisioned deployment.",
+      "hint": "",
+      "misconception": "deploy-name"
+    },
+    {
+      "id": "l06-adapter-boundary",
+      "family": "course-adapter-boundary",
+      "level": "challenge",
+      "pool": "checkpoint",
+      "prompt": "A program uses separate deployments for text-only and image understanding requests. Where should capability selection occur?",
+      "choices": [
+        "At the application's input routing boundary before invocation",
+        "After displaying the model answer",
+        "In the local browser cache",
+        "In the Git branch name"
+      ],
+      "answer": 0,
+      "explanation": "Route based on required input capabilities before choosing the deployment.",
+      "hint": "",
+      "misconception": "adapter-boundary"
+    },
+    {
+      "id": "l06-auth-smoke",
+      "family": "course-auth-smoke",
+      "level": "challenge",
+      "pool": "retake-1",
+      "prompt": "The same script must work from a developer shell and a deployed workload. What should smoke tests exercise?",
+      "choices": [
+        "The configured endpoint and deployment using each intended identity",
+        "Always use the developer administrator identity",
+        "Call whichever endpoint resolves fastest",
+        "Omit authentication and check the version number"
+      ],
+      "answer": 0,
+      "explanation": "Exercise the normal runtime credentials and routing for each environment.",
+      "hint": "",
+      "misconception": "auth-smoke"
+    },
+    {
+      "id": "l06-streaming-output",
+      "family": "course-streaming-output",
+      "level": "challenge",
+      "pool": "retake-2",
+      "prompt": "A user-facing app wants to display model text as it arrives. What does streaming change?",
+      "choices": [
+        "It can reduce time to first visible output",
+        "It guarantees factual accuracy",
+        "It replaces the need for deployment access",
+        "It prevents long outputs"
+      ],
+      "answer": 0,
+      "explanation": "Streaming changes delivery timing. The app still handles correctness and failures.",
+      "hint": "",
+      "misconception": "streaming-output"
+    },
+    {
+      "id": "l06-schema-failure",
+      "family": "course-schema-failure",
+      "level": "challenge",
+      "pool": "baseline",
+      "prompt": "An app receives a successful model response with a missing case ID, but the downstream system requires it. What should the app do?",
+      "choices": [
+        "Reject or route invalid output for explicit recovery",
+        "Generate a random case ID and continue",
+        "Assume the ID is in a hidden field",
+        "Treat HTTP success as proof of valid data"
+      ],
+      "answer": 0,
+      "explanation": "Validate required values before handing off an operation.",
+      "hint": "",
+      "misconception": "schema-failure"
+    },
+    {
+      "id": "l06-client-errors",
+      "family": "course-client-errors",
+      "level": "challenge",
+      "pool": "checkpoint",
+      "prompt": "An integration retries model requests after both a short network timeout and an invalid deployment name. Which policy handles these failures well?",
+      "choices": [
+        "Bound retries for transient failures and surface persistent configuration errors",
+        "Retry both forever",
+        "Ignore both errors and show success",
+        "Resolve the model from an unrelated resource group"
+      ],
+      "answer": 0,
+      "explanation": "Retry decisions should reflect whether the failure can recover.",
+      "hint": "",
+      "misconception": "client-errors"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "lesson": "09",
+  "label": "Evaluation and tracing",
+  "domain": "generative",
+  "source": "lessons/09-build-generative-apps-foundry/README.md",
+  "questions": [
+    {
+      "id": "l09-ground-vs-useful",
+      "family": "course-ground-vs-useful",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "An answer follows a cited passage but does not answer the user's question. Which evaluation dimension exposes the problem most directly?",
+      "choices": [
+        "Relevance",
+        "Groundedness alone",
+        "Deployment uptime",
+        "Indexer throughput"
+      ],
+      "answer": 0,
+      "explanation": "An answer can be supported by evidence and still be off-topic.",
+      "hint": "Separate answer support from answering the requested question.",
+      "misconception": "ground-vs-useful"
+    },
+    {
+      "id": "l09-trace-latency",
+      "family": "course-trace-latency",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "One traced request is slow. Which artifact can show how much time went to retrieval versus generation?",
+      "choices": [
+        "Child spans and their durations for the request",
+        "A screenshot of the response",
+        "Only yesterday's request count",
+        "The model's display name"
+      ],
+      "answer": 0,
+      "explanation": "A trace breaks an operation into correlated timed stages.",
+      "hint": "Look inside the request rather than at aggregate volume.",
+      "misconception": "trace-latency"
+    },
+    {
+      "id": "l09-release-gate",
+      "family": "course-release-gate",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "A team needs to prevent a prompt change from shipping if known reliable use cases regress. Which check fits?",
+      "choices": [
+        "Run a representative fixed evaluation suite with a quality threshold",
+        "Approve every change with successful packaging",
+        "Evaluate only new cases after release",
+        "Compare how long the prompts look"
+      ],
+      "answer": 0,
+      "explanation": "An evaluation gate checks behavioral requirements before promotion.",
+      "hint": "Define the criterion the release must meet.",
+      "misconception": "release-gate"
+    },
+    {
+      "id": "l09-fluent-claim",
+      "family": "course-fluent-claim",
+      "level": "challenge",
+      "pool": "baseline",
+      "prompt": "A fluent answer invents a supplied document's expiration date. Which check directly catches it?",
+      "choices": [
+        "Compare each material claim with source passages",
+        "Measure grammatical fluency only",
+        "Check browser network timings",
+        "Count the number of sentences"
+      ],
+      "answer": 0,
+      "explanation": "Grounding checks assess evidential support for factual claims.",
+      "hint": "",
+      "misconception": "fluent-claim"
+    },
+    {
+      "id": "l09-evaluation-set",
+      "family": "course-evaluation-set",
+      "level": "challenge",
+      "pool": "checkpoint",
+      "prompt": "The team's evaluation score improves because it removed difficult test cases. What should a reliable comparison do?",
+      "choices": [
+        "Keep comparable held-out cases and report any changed composition",
+        "Claim improvement from the new aggregate alone",
+        "Remove all failure cases",
+        "Score only examples the model has seen"
+      ],
+      "answer": 0,
+      "explanation": "A stable held-out reference makes a before-and-after comparison meaningful.",
+      "hint": "",
+      "misconception": "evaluation-set"
+    },
+    {
+      "id": "l09-trace-correlation",
+      "family": "course-trace-correlation",
+      "level": "challenge",
+      "pool": "retake-1",
+      "prompt": "A support request spans the retrieval service and model API. How should an operator reconstruct a single turn?",
+      "choices": [
+        "Use the correlated trace IDs and stage spans",
+        "Sort unrelated logs by message length",
+        "Search solely by model name",
+        "Compare peak system memory"
+      ],
+      "answer": 0,
+      "explanation": "Correlation ties events across services to the same operation.",
+      "hint": "",
+      "misconception": "trace-correlation"
+    },
+    {
+      "id": "l09-relevance-gate",
+      "family": "course-relevance-gate",
+      "level": "challenge",
+      "pool": "retake-2",
+      "prompt": "A bot cites supplied manuals accurately but frequently answers a nearby issue. What additional criterion belongs in the gate?",
+      "choices": [
+        "Relevance to the original request",
+        "Only the count of citations",
+        "Only the cost of the search resource",
+        "Whether the app uses streaming"
+      ],
+      "answer": 0,
+      "explanation": "Relevance tests whether it solves the requested problem.",
+      "hint": "",
+      "misconception": "relevance-gate"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "lesson": "01",
+  "label": "Foundry service and model selection",
+  "domain": "plan",
+  "source": "lessons/01-choose-foundry-services/README.md",
+  "questions": [
+    {
+      "id": "l01-photo-model",
+      "family": "course-photo-model",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "A warranty assistant must inspect photos of damaged appliances and explain what it sees. Which model capability belongs on the shortlist?",
+      "choices": [
+        "Image input with text output",
+        "Text embeddings only",
+        "Speech synthesis",
+        "Text-only generation"
+      ],
+      "answer": 0,
+      "explanation": "The model needs visual input and textual reasoning.",
+      "hint": "What inputs and outputs must the model support?",
+      "misconception": "photo-model"
+    },
+    {
+      "id": "l01-cheap-routing",
+      "family": "course-cheap-routing",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "A high-volume ticket router has four known labels and a strict cost target. What is the first model-selection experiment?",
+      "choices": [
+        "Benchmark a small model on labeled tickets",
+        "Deploy the largest model immediately",
+        "Replace classification with embeddings of random examples",
+        "Raise generation temperature and measure no labels"
+      ],
+      "answer": 0,
+      "explanation": "A smaller model may meet explicit quality and cost targets for a bounded task.",
+      "hint": "Compare the cheapest candidate against real examples.",
+      "misconception": "cheap-routing"
+    },
+    {
+      "id": "l01-live-weather",
+      "family": "course-live-weather",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "A dispatch assistant must answer how road conditions changed in the last hour. How can it obtain the current data?",
+      "choices": [
+        "Invoke an approved live data tool",
+        "Ask the model to remember after fine-tuning",
+        "Summarize static onboarding documents only",
+        "Increase the model context limit"
+      ],
+      "answer": 0,
+      "explanation": "Time-sensitive facts need a current source that the agent can query.",
+      "hint": "Consider how fresh the information must be.",
+      "misconception": "live-weather"
+    },
+    {
+      "id": "l01-service-matching",
+      "family": "course-service-matching",
+      "level": "foundation",
+      "pool": "baseline",
+      "prompt": "A team needs a searchable index of product manuals for an assistant. Which service belongs in the retrieval layer?",
+      "choices": [
+        "Azure AI Search",
+        "Azure AI Speech",
+        "Azure Translator",
+        "An image generation model"
+      ],
+      "answer": 0,
+      "explanation": "Azure AI Search indexes content and supports keyword and vector retrieval.",
+      "hint": "",
+      "misconception": "service-matching"
+    },
+    {
+      "id": "l01-model-evidence",
+      "family": "course-model-evidence",
+      "level": "foundation",
+      "pool": "checkpoint",
+      "prompt": "A model bake-off must choose between two deployments for a document assistant. Which comparison supports that decision?",
+      "choices": [
+        "Run the same representative requests and compare quality, latency, and cost",
+        "Ask one model questions from a simpler dataset",
+        "Select whichever model has more parameters",
+        "Compare response lengths instead of correctness"
+      ],
+      "answer": 0,
+      "explanation": "A controlled benchmark measures trade-offs on the intended workload.",
+      "hint": "",
+      "misconception": "model-evidence"
+    },
+    {
+      "id": "l01-conversation-memory",
+      "family": "course-conversation-memory",
+      "level": "foundation",
+      "pool": "retake-1",
+      "prompt": "A help-desk agent should remember the current ticket identifier over a multi-turn conversation. Where should that value live?",
+      "choices": [
+        "Conversation state scoped to that ticket interaction",
+        "The public search index",
+        "A model's pretrained weights",
+        "An unrelated user's conversation history"
+      ],
+      "answer": 0,
+      "explanation": "Conversation state preserves task context within the proper boundary.",
+      "hint": "",
+      "misconception": "conversation-memory"
+    },
+    {
+      "id": "l01-inventory-call",
+      "family": "course-inventory-call",
+      "level": "foundation",
+      "pool": "retake-2",
+      "prompt": "The assistant can read product descriptions but needs the current number of units on a shelf. Which design supplies that fact?",
+      "choices": [
+        "Call an authorized inventory API and use its response",
+        "Use a larger foundation model",
+        "Replace the manuals with embeddings",
+        "Ask the model for a confident estimate"
+      ],
+      "answer": 0,
+      "explanation": "Current inventory belongs to the source system and can be fetched through a tool.",
+      "hint": "",
+      "misconception": "inventory-call"
+    }
+  ]
+}

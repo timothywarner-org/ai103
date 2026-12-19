@@ -1,0 +1,127 @@
+{
+  "lesson": "02",
+  "label": "Foundry infrastructure and deployment",
+  "domain": "plan",
+  "source": "lessons/02-set-up-ai-solutions-foundry/README.md",
+  "questions": [
+    {
+      "id": "l02-deployment-alias",
+      "family": "course-deployment-alias",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "The configured deployment is named customer-chat. The base model has a different name. Which value should a deployment-based app send for inference?",
+      "choices": [
+        "The configured deployment name",
+        "The resource group name",
+        "The subscription ID",
+        "The model publisher name"
+      ],
+      "answer": 0,
+      "explanation": "Routing uses the deployed instance's configured name.",
+      "hint": "Separate the hosted deployment from its base model.",
+      "misconception": "deployment-alias"
+    },
+    {
+      "id": "l02-repeatable-env",
+      "family": "course-repeatable-env",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "A team must reproduce a Foundry environment for staging and production. What should define the shared resource configuration?",
+      "choices": [
+        "Version-controlled infrastructure as code with environment parameters",
+        "An operator's unrecorded portal clicks",
+        "A shared development key",
+        "The project's chat history"
+      ],
+      "answer": 0,
+      "explanation": "Parameterized infrastructure makes environments repeatable and reviewable.",
+      "hint": "Look for a mechanism that captures configuration changes.",
+      "misconception": "repeatable-env"
+    },
+    {
+      "id": "l02-plane-split",
+      "family": "course-plane-split",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "A CI identity creates resources successfully, but the app runtime cannot invoke a deployed model. What permission should be checked?",
+      "choices": [
+        "The application's required data-plane access at the serving resource",
+        "The GitHub issue triage role",
+        "The resource group's location label",
+        "The developer's cached portal session"
+      ],
+      "answer": 0,
+      "explanation": "Management permissions and inference permissions are separate.",
+      "hint": "Distinguish provisioning from invoking.",
+      "misconception": "plane-split"
+    },
+    {
+      "id": "l02-residency-choice",
+      "family": "course-residency-choice",
+      "level": "applied",
+      "pool": "baseline",
+      "prompt": "A legal requirement limits where inference may be processed. What should the deployment review confirm first?",
+      "choices": [
+        "The deployment option's documented processing geography and current regional availability",
+        "The URL label alone",
+        "The shortest deployment name",
+        "The developer workstation region"
+      ],
+      "answer": 0,
+      "explanation": "Different deployment options have different processing boundaries.",
+      "hint": "",
+      "misconception": "residency-choice"
+    },
+    {
+      "id": "l02-pipeline-check",
+      "family": "course-pipeline-check",
+      "level": "applied",
+      "pool": "checkpoint",
+      "prompt": "A pipeline creates a model deployment. What check establishes the application can actually use it?",
+      "choices": [
+        "A small authenticated inference smoke test against that deployment",
+        "Only a successful template lint run",
+        "A screenshot of the resource group",
+        "The application dependency lock alone"
+      ],
+      "answer": 0,
+      "explanation": "Provisioning success does not establish runtime connectivity or authorization.",
+      "hint": "",
+      "misconception": "pipeline-check"
+    },
+    {
+      "id": "l02-env-config",
+      "family": "course-env-config",
+      "level": "applied",
+      "pool": "retake-1",
+      "prompt": "The same service must point to separate Foundry projects in development and production. How should the application choose?",
+      "choices": [
+        "Read the project endpoint and deployment name from environment-specific configuration",
+        "Hard-code a single team member's endpoint",
+        "Derive the endpoint from a prompt",
+        "Share production credentials with all environments"
+      ],
+      "answer": 0,
+      "explanation": "Environment configuration keeps the build reusable and its target explicit.",
+      "hint": "",
+      "misconception": "env-config"
+    },
+    {
+      "id": "l02-deployment-rollout",
+      "family": "course-deployment-rollout",
+      "level": "applied",
+      "pool": "retake-2",
+      "prompt": "A new model deployment is ready but the current one serves production. How can the team test the change with a clear rollback?",
+      "choices": [
+        "Smoke-test the new deployment and switch controlled traffic through configuration",
+        "Delete the current deployment before testing",
+        "Change every client locally without version control",
+        "Assume equal behavior because both deployments are reachable"
+      ],
+      "answer": 0,
+      "explanation": "A separately tested deployment and controlled routing make rollback possible.",
+      "hint": "",
+      "misconception": "deployment-rollout"
+    }
+  ]
+}

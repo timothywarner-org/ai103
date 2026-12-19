@@ -1,0 +1,161 @@
+{
+  "lesson": "15",
+  "label": "Text analysis and translation",
+  "domain": "text",
+  "source": "lessons/15-language-model-text-analysis/README.md",
+  "questions": [
+    {
+      "id": "l15-sentiment-routing",
+      "family": "course-sentiment-routing",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "A help desk wants to flag strongly negative support messages. Which capability should it evaluate?",
+      "choices": [
+        "Sentiment analysis on representative tickets",
+        "Text-to-speech",
+        "Image captioning",
+        "Video segmentation"
+      ],
+      "answer": 0,
+      "explanation": "Sentiment analysis estimates the tone of written messages.",
+      "hint": "What attribute must be derived from text?",
+      "misconception": "sentiment-routing"
+    },
+    {
+      "id": "l15-contract-json",
+      "family": "course-contract-json",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "A contract checklist requires party names and dates in a JSON object. What design fits?",
+      "choices": [
+        "Specify fields, validate the structured response, and handle absent values",
+        "Use unrestricted prose and guess its structure",
+        "Infer dates from file size",
+        "Use a speech voice that pronounces dates"
+      ],
+      "answer": 0,
+      "explanation": "A structured extraction contract makes output usable in code and exposes missing fields.",
+      "hint": "Plan how the next program will consume the result.",
+      "misconception": "contract-json"
+    },
+    {
+      "id": "l15-translate-domain",
+      "family": "course-translate-domain",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "A help article must be translated while preserving approved terminology. What is a useful test?",
+      "choices": [
+        "Compare outputs on real examples with a terminology checklist and human review",
+        "Check whether the input and output have the same character count",
+        "Measure only response time",
+        "Use an image filter on the source text"
+      ],
+      "answer": 0,
+      "explanation": "Terminology and meaning need direct evaluation in translation cases.",
+      "hint": "Check fidelity to the domain, not just surface similarities.",
+      "misconception": "translate-domain"
+    },
+    {
+      "id": "l15-pii-handling",
+      "family": "course-pii-handling",
+      "level": "challenge",
+      "pool": "baseline",
+      "prompt": "A team must identify phone numbers in incoming messages before broader processing. Which approach fits?",
+      "choices": [
+        "Apply appropriate sensitive-entity detection and verify representative results",
+        "Use sentiment score as a proxy",
+        "Translate every message to an unrelated language",
+        "Increase text generation temperature"
+      ],
+      "answer": 0,
+      "explanation": "Sensitive-entity detection addresses the category directly and should be validated.",
+      "hint": "",
+      "misconception": "pii-handling"
+    },
+    {
+      "id": "l15-summary-evidence",
+      "family": "course-summary-evidence",
+      "level": "challenge",
+      "pool": "checkpoint",
+      "prompt": "A compliance summary must stay within the supplied policy. What design lets a reviewer check that?",
+      "choices": [
+        "Ground the summary in supplied text and provide source references",
+        "Add plausible details from memory",
+        "Strip every reference before review",
+        "Judge only whether the summary is short"
+      ],
+      "answer": 0,
+      "explanation": "Source references let a reviewer trace claims back to policy text.",
+      "hint": "",
+      "misconception": "summary-evidence"
+    },
+    {
+      "id": "l15-language-service",
+      "family": "course-language-service",
+      "level": "challenge",
+      "pool": "retake-1",
+      "prompt": "A mobile app needs standard translation of short user-entered text with specified target language. What is a direct service fit?",
+      "choices": [
+        "Azure Translator",
+        "Azure AI Search",
+        "Image editing",
+        "Custom speech training"
+      ],
+      "answer": 0,
+      "explanation": "Translator directly addresses text translation.",
+      "hint": "",
+      "misconception": "language-service"
+    },
+    {
+      "id": "l15-entity-disambiguation",
+      "family": "course-entity-disambiguation",
+      "level": "challenge",
+      "pool": "retake-2",
+      "prompt": "A dispatch application confuses company names with location names. What should the extraction evaluation include?",
+      "choices": [
+        "Labeled ambiguous examples that distinguish entity categories",
+        "Only sentences with no proper nouns",
+        "Only output token counts",
+        "Synthetic text without any expected labels"
+      ],
+      "answer": 0,
+      "explanation": "Ambiguous labeled cases test category errors directly.",
+      "hint": "",
+      "misconception": "entity-disambiguation"
+    },
+    {
+      "id": "l15-policy-shape",
+      "family": "course-policy-shape",
+      "level": "challenge",
+      "pool": "baseline",
+      "prompt": "A downstream tool expects an enum for urgency. A text-analysis response contains an unknown value. What should the application do?",
+      "choices": [
+        "Validate the enum and handle the invalid value explicitly",
+        "Assume the unknown label means highest urgency",
+        "Pass it through unchecked",
+        "Silently translate it into a random valid option"
+      ],
+      "answer": 0,
+      "explanation": "Schema and value validation prevent unexpected model output from becoming an action.",
+      "hint": "",
+      "misconception": "policy-shape"
+    },
+    {
+      "id": "l15-text-tone",
+      "family": "course-text-tone",
+      "level": "challenge",
+      "pool": "checkpoint",
+      "prompt": "Two customer comments disagree in tone about different features of the same service. What output would help route each complaint?",
+      "choices": [
+        "Aspect-level sentiment tied to the feature mentioned",
+        "One random organization name per message",
+        "A single speech voice ID",
+        "An image mask"
+      ],
+      "answer": 0,
+      "explanation": "Aspect-level results preserve which feature a sentiment describes.",
+      "hint": "",
+      "misconception": "text-tone"
+    }
+  ]
+}

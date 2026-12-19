@@ -1,0 +1,127 @@
+{
+  "lesson": "05",
+  "label": "Responsible AI and oversight",
+  "domain": "plan",
+  "source": "lessons/05-responsible-ai-generative-agentic/README.md",
+  "questions": [
+    {
+      "id": "l05-safety-case",
+      "family": "course-safety-case",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "A support bot must detect unsafe content in user text. Which control addresses this at runtime?",
+      "choices": [
+        "Apply a content safety policy to incoming text",
+        "Increase output tokens",
+        "Use a bigger embedding vector",
+        "Remove monitoring"
+      ],
+      "answer": 0,
+      "explanation": "The filter evaluates incoming content against configured policy.",
+      "hint": "Identify which stage sees user text first.",
+      "misconception": "safety-case"
+    },
+    {
+      "id": "l05-action-approval",
+      "family": "course-action-approval",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "An agent can prepare a refund above a costly threshold. What should happen before executing it?",
+      "choices": [
+        "Require explicit approval and log the decision",
+        "Let the agent self-approve",
+        "Record only the final balance",
+        "Use a lower temperature as authorization"
+      ],
+      "answer": 0,
+      "explanation": "An approval gate enforces oversight on consequential actions.",
+      "hint": "Who must authorize the external effect?",
+      "misconception": "action-approval"
+    },
+    {
+      "id": "l05-underserved-eval",
+      "family": "course-underserved-eval",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "A public-facing assistant passes general safety cases but fails for a dialect used by many customers. What improvement addresses measurement?",
+      "choices": [
+        "Add representative dialect cases and review outcomes separately",
+        "Remove dialect examples from tests",
+        "Evaluate only response speed",
+        "Increase context length randomly"
+      ],
+      "answer": 0,
+      "explanation": "Representative evaluations surface behavior differences masked by aggregated results.",
+      "hint": "Look for evidence from the actual user population.",
+      "misconception": "underserved-eval"
+    },
+    {
+      "id": "l05-audit-refund",
+      "family": "course-audit-refund",
+      "level": "applied",
+      "pool": "baseline",
+      "prompt": "A compliance team must prove why a specific refund was executed. What evidence should it retain?",
+      "choices": [
+        "The authorized approval decision and trace correlated to the operation",
+        "Every generated token without action IDs",
+        "The model's parameter count",
+        "Only the daily number of refunds"
+      ],
+      "answer": 0,
+      "explanation": "Trace correlation connects the decision, actor, and executed operation.",
+      "hint": "",
+      "misconception": "audit-refund"
+    },
+    {
+      "id": "l05-static-vs-eval",
+      "family": "course-static-vs-eval",
+      "level": "applied",
+      "pool": "checkpoint",
+      "prompt": "A block policy stops disallowed input, but stakeholders want to know how often safe input is blocked. What additional step helps?",
+      "choices": [
+        "Evaluate labeled allowed and blocked examples and inspect false positives",
+        "Turn off the policy without measuring",
+        "Increase the temperature for every request",
+        "Replace the policy with a UI badge"
+      ],
+      "answer": 0,
+      "explanation": "Labeled evaluation cases reveal both failures to block and incorrect blocks.",
+      "hint": "",
+      "misconception": "static-vs-eval"
+    },
+    {
+      "id": "l05-guard-tools",
+      "family": "course-guard-tools",
+      "level": "applied",
+      "pool": "retake-1",
+      "prompt": "A weather assistant should read forecasts but never change customer records. What design best enforces that boundary?",
+      "choices": [
+        "Give it only the authorized forecast tool",
+        "Give it all tools and request good judgment",
+        "Hide the customer tool in the UI while keeping it callable",
+        "Add more randomness to the response"
+      ],
+      "answer": 0,
+      "explanation": "Tool allowlists restrict what the agent is capable of calling.",
+      "hint": "",
+      "misconception": "guard-tools"
+    },
+    {
+      "id": "l05-review-risk",
+      "family": "course-review-risk",
+      "level": "applied",
+      "pool": "retake-2",
+      "prompt": "A risk classifier flags ambiguous high-impact cases. How can the workflow use that flag responsibly?",
+      "choices": [
+        "Route the case to human review and record the disposition",
+        "Treat every flag as final proof",
+        "Ignore flags during high traffic",
+        "Use flags as the answer regardless of task"
+      ],
+      "answer": 0,
+      "explanation": "Escalation creates an explicit oversight path for uncertain consequential cases.",
+      "hint": "",
+      "misconception": "review-risk"
+    }
+  ]
+}

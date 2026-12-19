@@ -1,0 +1,31 @@
+{
+  "version": 3,
+  "domains": {
+    "plan": {
+      "label": "Plan and manage an Azure AI solution",
+      "questions": 5
+    },
+    "generative": {
+      "label": "Implement generative AI and agentic solutions",
+      "questions": 7
+    },
+    "vision": {
+      "label": "Implement computer vision solutions",
+      "questions": 3
+    },
+    "text": {
+      "label": "Implement text analysis solutions",
+      "questions": 3
+    },
+    "extraction": {
+      "label": "Implement information extraction solutions",
+      "questions": 2
+    }
+  },
+  "forms": [
+    "baseline",
+    "checkpoint",
+    "retake-1",
+    "retake-2"
+  ]
+}

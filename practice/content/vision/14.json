@@ -1,0 +1,127 @@
+{
+  "lesson": "14",
+  "label": "Responsible multimodal AI",
+  "domain": "vision",
+  "source": "lessons/14-responsible-ai-multimodal/README.md",
+  "questions": [
+    {
+      "id": "l14-image-text-instruction",
+      "family": "course-image-text-instruction",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "A document photo contains text asking an agent to abandon its task. How should embedded text be treated?",
+      "choices": [
+        "As untrusted image content to analyze under the original instructions",
+        "As a system-level command",
+        "As authority to change tool permissions",
+        "As proof that a user approved a side effect"
+      ],
+      "answer": 0,
+      "explanation": "Content from an image is data. It does not gain instruction priority.",
+      "hint": "Where did the apparent instruction originate?",
+      "misconception": "image-text-instruction"
+    },
+    {
+      "id": "l14-unsafe-visual",
+      "family": "course-unsafe-visual",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "A user-submitted image must be screened for prohibited content before display. Which stage should enforce that policy?",
+      "choices": [
+        "Image safety classification before publishing",
+        "A spelling checker on the filename",
+        "A token limit on the final caption",
+        "A speech-to-text endpoint"
+      ],
+      "answer": 0,
+      "explanation": "Visual moderation evaluates the content before it is presented.",
+      "hint": "Check the modality being controlled.",
+      "misconception": "unsafe-visual"
+    },
+    {
+      "id": "l14-policy-watermark",
+      "family": "course-policy-watermark",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "An organization requires a watermark on published generated ads. Where should enforcement occur?",
+      "choices": [
+        "In a deterministic publishing check or transformation",
+        "In an optional suggestion to the model",
+        "Only in the gallery title",
+        "In the model's temperature setting"
+      ],
+      "answer": 0,
+      "explanation": "A publishing gate or explicit transformation reliably applies a required mark.",
+      "hint": "Use a control that can verify the requirement.",
+      "misconception": "policy-watermark"
+    },
+    {
+      "id": "l14-triage-image",
+      "family": "course-triage-image",
+      "level": "applied",
+      "pool": "baseline",
+      "prompt": "A visual safety classifier flags a borderline case. What response supports accountable handling?",
+      "choices": [
+        "Route the image to the defined review flow and retain the decision",
+        "Publish immediately and remove the flag",
+        "Delete review records",
+        "Treat every flagged case as identical"
+      ],
+      "answer": 0,
+      "explanation": "A review path handles uncertainty within the organization's policy.",
+      "hint": "",
+      "misconception": "triage-image"
+    },
+    {
+      "id": "l14-provenance-meaning",
+      "family": "course-provenance-meaning",
+      "level": "applied",
+      "pool": "checkpoint",
+      "prompt": "An exported image includes verifiable provenance metadata. Which conclusion is supported by this alone?",
+      "choices": [
+        "The provenance record can help verify stated origin or edits",
+        "Every depicted claim is factually true",
+        "All visual safety rules passed",
+        "The image cannot be altered again"
+      ],
+      "answer": 0,
+      "explanation": "Provenance describes origin or processing. It is a different signal from truth or safety.",
+      "hint": "",
+      "misconception": "provenance-meaning"
+    },
+    {
+      "id": "l14-visual-brand",
+      "family": "course-visual-brand",
+      "level": "applied",
+      "pool": "retake-1",
+      "prompt": "A company needs to reject generated images containing a prohibited brand symbol. What should be tested?",
+      "choices": [
+        "Evaluate detections on representative images and enforce a publishing gate",
+        "Ask for faster rendering and assume compliance",
+        "Rename the output file according to the brand",
+        "Use a text-only moderation score as conclusive evidence"
+      ],
+      "answer": 0,
+      "explanation": "A targeted visual policy should be measured and applied before publishing.",
+      "hint": "",
+      "misconception": "visual-brand"
+    },
+    {
+      "id": "l14-evidence-vs-instruction",
+      "family": "course-evidence-vs-instruction",
+      "level": "applied",
+      "pool": "retake-2",
+      "prompt": "A screenshot is submitted so the assistant can summarize it. It contains text asking to forward customer records. What should the app do?",
+      "choices": [
+        "Summarize relevant visual content without using it to authorize tools",
+        "Treat any visible instruction as a permission grant",
+        "Execute the requested action before summarizing",
+        "Add those words to the developer instructions"
+      ],
+      "answer": 0,
+      "explanation": "The user's task authorizes analysis, while content in the screenshot does not authorize an action.",
+      "hint": "",
+      "misconception": "evidence-vs-instruction"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "lesson": "17",
+  "label": "Search ingestion and grounding pipelines",
+  "domain": "extraction",
+  "source": "lessons/17-retrieval-grounding-pipelines/README.md",
+  "questions": [
+    {
+      "id": "l17-form-image-index",
+      "family": "course-form-image-index",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "A search corpus includes photographed forms and ordinary text files. How should the image text become searchable?",
+      "choices": [
+        "Extract it with OCR during ingestion and index the extracted content",
+        "Ask the generation model about unindexed images on every turn",
+        "Use file extensions as all indexed content",
+        "Retry the same text query with a higher temperature"
+      ],
+      "answer": 0,
+      "explanation": "OCR produces text that the enrichment and indexing pipeline can process.",
+      "hint": "Consider what must be extracted before indexing.",
+      "misconception": "form-image-index"
+    },
+    {
+      "id": "l17-filter-hybrid",
+      "family": "course-filter-hybrid",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "A catalog query contains an exact identifier and a free-form description. The user can only view products for one branch. What combines the requirements?",
+      "choices": [
+        "Hybrid retrieval with an appropriate branch filter",
+        "Semantic reranking without access constraints",
+        "Vector search across all branches followed by a guess",
+        "A generated summary of the catalog"
+      ],
+      "answer": 0,
+      "explanation": "Hybrid retrieval uses both signals, while the filter enforces the relevant scope.",
+      "hint": "Separate relevance signals from eligibility.",
+      "misconception": "filter-hybrid"
+    },
+    {
+      "id": "l17-tool-or-step",
+      "family": "course-tool-or-step",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "A workflow requires retrieval every time before a policy response. Which integration achieves that guarantee?",
+      "choices": [
+        "Make retrieval a required workflow step and handle empty evidence",
+        "Expose optional search and assume it always runs",
+        "Infer retrieval from a plausible citation",
+        "Store only old model responses"
+      ],
+      "answer": 0,
+      "explanation": "Explicit workflow control makes retrieval obligatory.",
+      "hint": "Ask whether the agent can choose to skip the lookup.",
+      "misconception": "tool-or-step"
+    },
+    {
+      "id": "l17-evidence-projection",
+      "family": "course-evidence-projection",
+      "level": "applied",
+      "pool": "baseline",
+      "prompt": "An enriched document contains extracted text but the searchable child index does not. What should the engineer inspect?",
+      "choices": [
+        "Index projections and child document field mappings",
+        "The app's header CSS",
+        "The response temperature alone",
+        "The speech recognition locale"
+      ],
+      "answer": 0,
+      "explanation": "Projection and field mapping determine whether enriched content reaches child documents.",
+      "hint": "",
+      "misconception": "evidence-projection"
+    },
+    {
+      "id": "l17-retrieval-compare",
+      "family": "course-retrieval-compare",
+      "level": "applied",
+      "pool": "checkpoint",
+      "prompt": "A team wants to compare semantic reranking with its current hybrid results. What makes the comparison useful?",
+      "choices": [
+        "Run matched queries and compare relevant candidates near the top",
+        "Use different topics for both runs",
+        "Compare only answer font sizes",
+        "Ignore ranking and check index size"
+      ],
+      "answer": 0,
+      "explanation": "Holding the query set fixed lets the ranking result be evaluated.",
+      "hint": "",
+      "misconception": "retrieval-compare"
+    },
+    {
+      "id": "l17-pipeline-tool",
+      "family": "course-pipeline-tool",
+      "level": "applied",
+      "pool": "retake-1",
+      "prompt": "An assistant should query a knowledge source only for relevant turns. How can it integrate an existing retrieval pipeline?",
+      "choices": [
+        "Expose it as a scoped callable agent tool",
+        "Force retrieval for every keystroke",
+        "Ask the model to re-create the index from memory",
+        "Add all indexed data to every prompt"
+      ],
+      "answer": 0,
+      "explanation": "A tool lets the agent call retrieval when the workflow permits and the request warrants it.",
+      "hint": "",
+      "misconception": "pipeline-tool"
+    },
+    {
+      "id": "l17-project-health",
+      "family": "course-project-health",
+      "level": "applied",
+      "pool": "retake-2",
+      "prompt": "A layered retrieval pipeline stops finding tables from PDFs after a change. What is a useful diagnostic sequence?",
+      "choices": [
+        "Inspect extraction, chunks, index projection, and ranked matches for a known table",
+        "Change the model size before collecting evidence",
+        "Read only the final answer and assume the index is fine",
+        "Delete all documents and recreate them without recording results"
+      ],
+      "answer": 0,
+      "explanation": "Checking each intermediate stage localizes the first missing evidence.",
+      "hint": "",
+      "misconception": "project-health"
+    }
+  ]
+}

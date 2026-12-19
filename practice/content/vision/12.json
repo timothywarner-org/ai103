@@ -1,0 +1,127 @@
+{
+  "lesson": "12",
+  "label": "Image and video generation",
+  "domain": "vision",
+  "source": "lessons/12-image-video-generation/README.md",
+  "questions": [
+    {
+      "id": "l12-masked-edit",
+      "family": "course-masked-edit",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "A designer wants to change only the background of an existing banner. Which workflow gives explicit control over the edited region?",
+      "choices": [
+        "Mask-based image editing",
+        "Generate a new image from text without the original",
+        "Run speech synthesis",
+        "Classify the image's visual category"
+      ],
+      "answer": 0,
+      "explanation": "A mask identifies the region to modify while the source image supplies context.",
+      "hint": "Look for a control that specifies pixels.",
+      "misconception": "masked-edit"
+    },
+    {
+      "id": "l12-video-job",
+      "family": "course-video-job",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "A video-generation request returns an operation ID before a video is ready. What should the application do?",
+      "choices": [
+        "Track the operation until a terminal state and fetch the successful output",
+        "Treat job creation as the finished video",
+        "Send the same request continuously",
+        "Use the operation ID as a media URL"
+      ],
+      "answer": 0,
+      "explanation": "Asynchronous generation separates submission from completion.",
+      "hint": "Check what the initial response actually represents.",
+      "misconception": "video-job"
+    },
+    {
+      "id": "l12-reference-image",
+      "family": "course-reference-image",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "A storyboard should preserve a character's appearance across variants. Which input can steer the generator more directly than descriptive text alone?",
+      "choices": [
+        "An approved reference image with a prompt",
+        "A transcript containing no descriptions",
+        "An unrelated image classification",
+        "A larger output text limit"
+      ],
+      "answer": 0,
+      "explanation": "Reference media provides visual conditioning when supported.",
+      "hint": "What can carry visual details directly?",
+      "misconception": "reference-image"
+    },
+    {
+      "id": "l12-cover-art",
+      "family": "course-cover-art",
+      "level": "challenge",
+      "pool": "baseline",
+      "prompt": "A team needs a fresh product illustration using only a written brief. What is the natural generation input?",
+      "choices": [
+        "A text-to-image prompt with the desired composition",
+        "An OCR result without a generation request",
+        "An audio pronunciation lexicon",
+        "A document index schema"
+      ],
+      "answer": 0,
+      "explanation": "Text-to-image takes a description and generates an image.",
+      "hint": "",
+      "misconception": "cover-art"
+    },
+    {
+      "id": "l12-remix-video",
+      "family": "course-remix-video",
+      "level": "challenge",
+      "pool": "checkpoint",
+      "prompt": "A producer wants a variant of an existing generated video with a different lighting style. Which workflow uses the source clip?",
+      "choices": [
+        "Video remix or editing with the source and new instructions",
+        "Synthesize a voice clip only",
+        "Create a new index for footage metadata",
+        "Change the file extension"
+      ],
+      "answer": 0,
+      "explanation": "An editing workflow can use the source video as conditioning for changes.",
+      "hint": "",
+      "misconception": "remix-video"
+    },
+    {
+      "id": "l12-poll-failure",
+      "family": "course-poll-failure",
+      "level": "challenge",
+      "pool": "retake-1",
+      "prompt": "A long video generation operation ends in a failed state. How should a client react?",
+      "choices": [
+        "Surface the failure and avoid treating the output as ready",
+        "Report success and link a nonexistent file",
+        "Poll forever even after failure",
+        "Duplicate the same job on every poll"
+      ],
+      "answer": 0,
+      "explanation": "A terminal failure ends polling and should be handled explicitly.",
+      "hint": "",
+      "misconception": "poll-failure"
+    },
+    {
+      "id": "l12-size-control",
+      "family": "course-size-control",
+      "level": "challenge",
+      "pool": "retake-2",
+      "prompt": "An app needs a portrait image that will fit a vertical layout. What should be set before generation if the deployment supports it?",
+      "choices": [
+        "A supported portrait aspect ratio or size",
+        "The language speech voice",
+        "A search similarity threshold",
+        "The document OCR locale"
+      ],
+      "answer": 0,
+      "explanation": "Generation parameters can control geometry when the service offers them.",
+      "hint": "",
+      "misconception": "size-control"
+    }
+  ]
+}

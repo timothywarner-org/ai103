@@ -1,0 +1,127 @@
+{
+  "lesson": "11",
+  "label": "Multi-agent orchestration and approvals",
+  "domain": "generative",
+  "source": "lessons/11-build-agents-foundry/README.md",
+  "questions": [
+    {
+      "id": "l11-handoff-contract",
+      "family": "course-handoff-contract",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "A triage agent routes a claim to a specialist. What should a dependable handoff contain?",
+      "choices": [
+        "Only the required case context in a defined structure",
+        "All unrelated previous conversations",
+        "No context at all",
+        "The specialist's secret credential"
+      ],
+      "answer": 0,
+      "explanation": "A handoff contract gives the downstream agent the minimum required information.",
+      "hint": "What must the specialist know to act correctly?",
+      "misconception": "handoff-contract"
+    },
+    {
+      "id": "l11-declined-approval",
+      "family": "course-declined-approval",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "A workflow asks for approval before sending a payment, and the approver rejects it. What should orchestration do?",
+      "choices": [
+        "Stop the payment path and record the rejection",
+        "Send the payment with lower confidence",
+        "Treat the rejection as permission to retry indefinitely",
+        "Erase the approval record"
+      ],
+      "answer": 0,
+      "explanation": "The approval outcome must control the external action.",
+      "hint": "The rejection must change control flow.",
+      "misconception": "declined-approval"
+    },
+    {
+      "id": "l11-workflow-loop",
+      "family": "course-workflow-loop",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "Two specialists repeatedly hand the task back and forth. What guard helps the workflow terminate safely?",
+      "choices": [
+        "Use explicit transitions and a bounded step budget",
+        "Let handoffs continue without limit",
+        "Increase output length on each handoff",
+        "Remove all traces"
+      ],
+      "answer": 0,
+      "explanation": "Bounded execution and state rules prevent unproductive cycles.",
+      "hint": "Define when the workflow must end.",
+      "misconception": "workflow-loop"
+    },
+    {
+      "id": "l11-parallel-merge",
+      "family": "course-parallel-merge",
+      "level": "applied",
+      "pool": "baseline",
+      "prompt": "Two independent agents review a draft for legal and brand requirements. Both checks must finish before publication. Which structure fits?",
+      "choices": [
+        "Fan out the checks and gate publication on both results",
+        "Publish after the first finishes",
+        "Ask one to overwrite the other result",
+        "Run both checks after publication"
+      ],
+      "answer": 0,
+      "explanation": "A join collects every required independent result before the side effect.",
+      "hint": "",
+      "misconception": "parallel-merge"
+    },
+    {
+      "id": "l11-handoff-trace",
+      "family": "course-handoff-trace",
+      "level": "applied",
+      "pool": "checkpoint",
+      "prompt": "A specialist receives a task but the overall workflow later loses it. What evidence helps find the failure?",
+      "choices": [
+        "Trace the handoff and specialist execution under the same workflow ID",
+        "Check only the final sentence length",
+        "Inspect unrelated UI settings",
+        "Count the number of available tools"
+      ],
+      "answer": 0,
+      "explanation": "Correlated spans show where the workflow state stopped progressing.",
+      "hint": "",
+      "misconception": "handoff-trace"
+    },
+    {
+      "id": "l11-approval-retry",
+      "family": "course-approval-retry",
+      "level": "applied",
+      "pool": "retake-1",
+      "prompt": "After approval an external request times out. A retry could create the same external record twice. What design controls that outcome?",
+      "choices": [
+        "Use an idempotent action identifier or check already-applied state before retrying",
+        "Retry with a different random identifier every time",
+        "Ask a second model to guess whether it ran",
+        "Remove the timeout"
+      ],
+      "answer": 0,
+      "explanation": "An idempotent operation or explicit state check makes recovery safer.",
+      "hint": "",
+      "misconception": "approval-retry"
+    },
+    {
+      "id": "l11-deterministic-gate",
+      "family": "course-deterministic-gate",
+      "level": "applied",
+      "pool": "retake-2",
+      "prompt": "A supervisor model is uncertain whether specialist review is mandatory. Which design guarantees the required review runs?",
+      "choices": [
+        "Encode the review gate in workflow control flow",
+        "Hint in a prompt that review is appreciated",
+        "Use a larger supervisor model alone",
+        "Only look for a review word in the final response"
+      ],
+      "answer": 0,
+      "explanation": "A required gate is enforced by application logic rather than probabilistic routing.",
+      "hint": "",
+      "misconception": "deterministic-gate"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "lesson": "16",
+  "label": "Speech workflows",
+  "domain": "text",
+  "source": "lessons/16-speech-solutions/README.md",
+  "questions": [
+    {
+      "id": "l16-voice-agent",
+      "family": "course-voice-agent",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "A user speaks a request and expects a spoken answer. Which sequence fits a text-based reasoning stage?",
+      "choices": [
+        "Speech to text, reasoning, then text to speech",
+        "Text to speech before audio input arrives",
+        "Image generation followed by OCR",
+        "Translate an image filename into an audio label"
+      ],
+      "answer": 0,
+      "explanation": "The workflow converts speech into text for reasoning and then synthesizes the response.",
+      "hint": "Match the modality at each stage.",
+      "misconception": "voice-agent"
+    },
+    {
+      "id": "l16-domain-words",
+      "family": "course-domain-words",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "Recognition regularly mishears specialized product names. What evidence should drive improvement?",
+      "choices": [
+        "Evaluate representative recordings and assess speech customization options",
+        "Increase the text model's output length",
+        "Replace recognition with image captioning",
+        "Remove every domain term from tests"
+      ],
+      "answer": 0,
+      "explanation": "Representative recordings expose recurring recognition errors and measure improvement.",
+      "hint": "Compare audio and expected transcripts.",
+      "misconception": "domain-words"
+    },
+    {
+      "id": "l16-speech-translation",
+      "family": "course-speech-translation",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "An operator speaks Spanish and a colleague needs a live English rendition. Which capability fits?",
+      "choices": [
+        "Speech translation with the required target language",
+        "Text-to-speech in Spanish only",
+        "Image labeling",
+        "A larger search index"
+      ],
+      "answer": 0,
+      "explanation": "Speech translation takes audio and produces a target-language result.",
+      "hint": "Identify both the source modality and target language.",
+      "misconception": "speech-translation"
+    },
+    {
+      "id": "l16-read-out",
+      "family": "course-read-out",
+      "level": "foundation",
+      "pool": "baseline",
+      "prompt": "A workshop must read a generated text response aloud. Which stage produces the audio?",
+      "choices": [
+        "Text to speech",
+        "OCR",
+        "Speech to text",
+        "Vector embedding"
+      ],
+      "answer": 0,
+      "explanation": "Text to speech synthesizes audio from text.",
+      "hint": "",
+      "misconception": "read-out"
+    },
+    {
+      "id": "l16-direct-audio",
+      "family": "course-direct-audio",
+      "level": "foundation",
+      "pool": "checkpoint",
+      "prompt": "A use case needs analysis of tone from the audio signal, not just the words. What capability should be evaluated?",
+      "choices": [
+        "A model or service that accepts the audio and supports the required analysis",
+        "A text-only model given a filename",
+        "Matching lengths of transcripts",
+        "An image classifier on the help icon"
+      ],
+      "answer": 0,
+      "explanation": "A transcript can omit acoustic information. The solution needs access to the signal.",
+      "hint": "",
+      "misconception": "direct-audio"
+    },
+    {
+      "id": "l16-mixed-accent",
+      "family": "course-mixed-accent",
+      "level": "foundation",
+      "pool": "retake-1",
+      "prompt": "Speech-to-text accuracy drops for several speakers. Which measure best identifies the issue?",
+      "choices": [
+        "Compare recognition errors on labeled recordings across relevant speaker groups",
+        "Count the number of voices available for synthesis",
+        "Compare video frame rates",
+        "Choose a quieter UI theme"
+      ],
+      "answer": 0,
+      "explanation": "Labeled recordings support error analysis by actual conditions.",
+      "hint": "",
+      "misconception": "mixed-accent"
+    },
+    {
+      "id": "l16-output-locale",
+      "family": "course-output-locale",
+      "level": "foundation",
+      "pool": "retake-2",
+      "prompt": "An app produces translated text and must speak it naturally in the target language. What should the final stage select?",
+      "choices": [
+        "A text-to-speech voice suitable for the target language and locale",
+        "The original audio codec as the language",
+        "The source speaker's IP region",
+        "An Azure AI Search query mode"
+      ],
+      "answer": 0,
+      "explanation": "A suitable locale and voice help the synthesized target-language text sound correct.",
+      "hint": "",
+      "misconception": "output-locale"
+    },
+    {
+      "id": "l16-speech-endpoint",
+      "family": "course-speech-endpoint",
+      "level": "foundation",
+      "pool": "retake-1",
+      "prompt": "A recorder captures speech correctly but uses a text-generation endpoint to request transcription. What should the app change?",
+      "choices": [
+        "Send audio to a supported speech recognition or audio transcription endpoint",
+        "Increase text output tokens only",
+        "Use Translator on raw audio without an audio-capable interface",
+        "Run OCR on the recording file name"
+      ],
+      "answer": 0,
+      "explanation": "Recognition requires a service or model configured to consume the audio input.",
+      "hint": "",
+      "misconception": "speech-endpoint"
+    },
+    {
+      "id": "l16-speech-segmentation",
+      "family": "course-speech-segmentation",
+      "level": "applied",
+      "pool": "retake-2",
+      "prompt": "A call recording contains long pauses and distinct turns. The transcripts need useful segments for review. What should the team evaluate?",
+      "choices": [
+        "Speech recognition with suitable segmentation and time alignment on annotated calls",
+        "Text-to-speech voice pitch only",
+        "The size of the index storing the transcripts",
+        "The color of the transcript viewer"
+      ],
+      "answer": 0,
+      "explanation": "Segmentation and timestamps align recognized turns with the source audio.",
+      "hint": "",
+      "misconception": "speech-segmentation"
+    }
+  ]
+}

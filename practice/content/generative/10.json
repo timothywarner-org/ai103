@@ -1,0 +1,127 @@
+{
+  "lesson": "10",
+  "label": "Agent tools, state, and function calling",
+  "domain": "generative",
+  "source": "lessons/10-build-agents-foundry/README.md",
+  "questions": [
+    {
+      "id": "l10-tool-arguments",
+      "family": "course-tool-arguments",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "An agent drafts a request to look up an order but omits order ID. What should the application do?",
+      "choices": [
+        "Validate arguments before invoking the tool",
+        "Run the tool with a made-up order number",
+        "Grant the tool more permissions",
+        "Use the user's name as the ID without checking"
+      ],
+      "answer": 0,
+      "explanation": "Validate inputs against the tool contract before an external call.",
+      "hint": "Identify the boundary between suggestion and execution.",
+      "misconception": "tool-arguments"
+    },
+    {
+      "id": "l10-thread-context",
+      "family": "course-thread-context",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "A user says 'what about the second item' after listing two items earlier. What helps the agent resolve that reference?",
+      "choices": [
+        "The correct conversation's previous turns or state",
+        "A different user's conversation",
+        "Only the system clock",
+        "A larger output limit"
+      ],
+      "answer": 0,
+      "explanation": "Scoped conversation state gives the ambiguous reference its context.",
+      "hint": "Which previously established facts apply to this turn?",
+      "misconception": "thread-context"
+    },
+    {
+      "id": "l10-tool-result",
+      "family": "course-tool-result",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "A returns agent calls a status tool and gets structured data. What needs to happen before answering with that result?",
+      "choices": [
+        "Return the tool result to the model or render it explicitly",
+        "Discard the result and ask the model to guess",
+        "Repeat the call without limit",
+        "Add the result to pretrained weights"
+      ],
+      "answer": 0,
+      "explanation": "The answer path can use only results actually supplied to it.",
+      "hint": "Follow the tool output into the answer.",
+      "misconception": "tool-result"
+    },
+    {
+      "id": "l10-execution-boundary",
+      "family": "course-execution-boundary",
+      "level": "foundation",
+      "pool": "baseline",
+      "prompt": "The model proposes calling a calendar tool. Which component is responsible for actually executing an authorized request?",
+      "choices": [
+        "The tool runtime or application handler",
+        "The prompt text itself",
+        "An embedding model",
+        "The browser's static CSS"
+      ],
+      "answer": 0,
+      "explanation": "A model's tool request is a proposal. The runtime validates and executes it.",
+      "hint": "",
+      "misconception": "execution-boundary"
+    },
+    {
+      "id": "l10-tool-timeout",
+      "family": "course-tool-timeout",
+      "level": "foundation",
+      "pool": "checkpoint",
+      "prompt": "A knowledge tool times out after the model selected it. What is a dependable response path?",
+      "choices": [
+        "Handle the bounded failure and explain missing data if recovery fails",
+        "Fabricate the missing result",
+        "Silently declare all sources unavailable forever",
+        "Retry until the request never returns"
+      ],
+      "answer": 0,
+      "explanation": "Tool failures need a controlled recovery and a truthful fallback.",
+      "hint": "",
+      "misconception": "tool-timeout"
+    },
+    {
+      "id": "l10-tool-schema",
+      "family": "course-tool-schema",
+      "level": "foundation",
+      "pool": "retake-1",
+      "prompt": "A price lookup currently accepts arbitrary text but needs currency and region to be unambiguous. What change helps?",
+      "choices": [
+        "Define and validate explicit parameters in the tool schema",
+        "Increase model temperature",
+        "Add more screenshots to the chat",
+        "Rely on tool name alone"
+      ],
+      "answer": 0,
+      "explanation": "Structured parameters clarify the call and support validation.",
+      "hint": "",
+      "misconception": "tool-schema"
+    },
+    {
+      "id": "l10-context-isolation",
+      "family": "course-context-isolation",
+      "level": "foundation",
+      "pool": "retake-2",
+      "prompt": "A support agent mixes order references across two customers. What safeguard addresses the design flaw?",
+      "choices": [
+        "Scope conversation state and lookup permissions to the current customer",
+        "Use a single thread for every conversation",
+        "Clear audit logs",
+        "Set response length lower"
+      ],
+      "answer": 0,
+      "explanation": "Scoped state and authorization protect context boundaries between users.",
+      "hint": "",
+      "misconception": "context-isolation"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "lesson": "03",
+  "label": "Monitoring, quota, and index health",
+  "domain": "plan",
+  "source": "lessons/03-manage-monitor-secure-ai/README.md",
+  "questions": [
+    {
+      "id": "l03-burst-429",
+      "family": "course-burst-429",
+      "level": "foundation",
+      "pool": "practice",
+      "prompt": "Requests succeed normally but exceed model limits during minute-long bursts. What is the most useful first action?",
+      "choices": [
+        "Inspect rate-limit metrics and add bounded retry with backoff",
+        "Retry every request instantly without limit",
+        "Change the search analyzer",
+        "Increase temperature"
+      ],
+      "answer": 0,
+      "explanation": "Identify the limiting window and avoid amplifying a burst with retries.",
+      "hint": "Check whether load crosses a request or token limit.",
+      "misconception": "burst-429"
+    },
+    {
+      "id": "l03-cost-surge",
+      "family": "course-cost-surge",
+      "level": "applied",
+      "pool": "practice",
+      "prompt": "Monthly cost rises while request count stays flat. Which measurement should the owner compare first?",
+      "choices": [
+        "Input and output token consumption per request and deployment",
+        "The browser version used for requests",
+        "The number of search index fields only",
+        "The application logo size"
+      ],
+      "answer": 0,
+      "explanation": "Larger prompts or completions can raise token cost with stable request volume.",
+      "hint": "Find the billable quantity that can change per request.",
+      "misconception": "cost-surge"
+    },
+    {
+      "id": "l03-ingest-gap",
+      "family": "course-ingest-gap",
+      "level": "challenge",
+      "pool": "practice",
+      "prompt": "A batch marks ingestion successful, but questions about recently uploaded content fail. Which comparison isolates ingestion health?",
+      "choices": [
+        "Check recent indexer warnings and whether expected records exist in the index",
+        "Check only the model temperature",
+        "Count application sessions",
+        "Check the app's welcome message"
+      ],
+      "answer": 0,
+      "explanation": "Per-document ingestion results and indexed content expose gaps hidden by an overall status.",
+      "hint": "Trace a missing source into searchable records.",
+      "misconception": "ingest-gap"
+    },
+    {
+      "id": "l03-p95-drift",
+      "family": "course-p95-drift",
+      "level": "challenge",
+      "pool": "baseline",
+      "prompt": "Average latency is unchanged but users report occasional very slow answers. What metric shows whether the slow tail grew?",
+      "choices": [
+        "Compare p95 latency over equivalent windows",
+        "Count only successful deploys",
+        "Compare median response length",
+        "Read one recent request timestamp"
+      ],
+      "answer": 0,
+      "explanation": "A tail percentile makes slow requests visible when averages hide them.",
+      "hint": "",
+      "misconception": "p95-drift"
+    },
+    {
+      "id": "l03-grounding-regression",
+      "family": "course-grounding-regression",
+      "level": "challenge",
+      "pool": "checkpoint",
+      "prompt": "A new release produces more unsupported answers. Which test measures the suspected regression directly?",
+      "choices": [
+        "Run fixed evaluation queries and compare answer support against their retrieved evidence",
+        "Compare only total token limits",
+        "Count new app instances",
+        "Check whether tracing is enabled without inspecting results"
+      ],
+      "answer": 0,
+      "explanation": "A grounding evaluation checks whether claims follow from evidence.",
+      "hint": "",
+      "misconception": "grounding-regression"
+    },
+    {
+      "id": "l03-rate-observability",
+      "family": "course-rate-observability",
+      "level": "challenge",
+      "pool": "retake-1",
+      "prompt": "A workload hits HTTP 429. It is unclear whether request volume or token volume is binding. What should an operator correlate?",
+      "choices": [
+        "Request rate, token rate, and throttled responses by deployment and time window",
+        "File sizes and browser screen widths",
+        "Total storage capacity and theme",
+        "Only the most recent successful request"
+      ],
+      "answer": 0,
+      "explanation": "Correlating rate signals with throttling helps identify the binding limit.",
+      "hint": "",
+      "misconception": "rate-observability"
+    },
+    {
+      "id": "l03-index-relevance",
+      "family": "course-index-relevance",
+      "level": "challenge",
+      "pool": "retake-2",
+      "prompt": "A replacement index returns more results but the useful document rarely appears in the first three. Which measure addresses the problem?",
+      "choices": [
+        "Relevance at the context cutoff on a fixed evaluation set",
+        "Total number of indexed documents",
+        "Maximum token output",
+        "Number of portal users"
+      ],
+      "answer": 0,
+      "explanation": "Ranking quality at the top of the list affects the evidence available to the app.",
+      "hint": "",
+      "misconception": "index-relevance"
+    }
+  ]
+}
