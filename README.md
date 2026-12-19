@@ -70,7 +70,7 @@ particular lesson actually covers.
 17. **Build retrieval and grounding pipelines**
 18. **Extract content from documents**
 
-> See [`/lessons`](./lessons) for code samples and module-aligned demos. Module folder slugs match the frozen lesson topics (for example, `lessons/01-choose-foundry-services`).
+> See [`/lessons`](./lessons) for code samples and module-aligned demos. Module folder slugs match the frozen lesson topics (for example, `lessons/01-choose-foundry-services`). The [companion episode index](./lessons-source-2/README.md) maps 26 optional videos and code samples to this 18 lesson path.
 
 ---
 

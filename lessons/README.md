@@ -9,7 +9,7 @@ lesson topic, e.g. `01-choose-foundry-services`).
 
 ## Optional companion source
 
-The [26 episode guides and code samples](../lessons-source-2/guides) provide optional further reading and extension topics. See the [source comparison](../docs/source-comparison.md) for the topic map and guidance on adapting examples.
+The [companion episode index](../lessons-source-2/README.md) maps all 26 episodes to these lessons and separates optional extension topics. See the [source comparison](../docs/source-comparison.md) and [merge strategy](../docs/merge-strategy.md) for consistency notes.
 
 ## Lesson index
 

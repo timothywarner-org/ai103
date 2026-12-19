@@ -10,6 +10,8 @@
 
 Source 2 is organized as a video episode sequence. Its numbering does not map one-to-one to the 18 lesson objective domains. Treat each comparison below as a topic match, not as equivalence between episode numbers.
 
+For the full episode by episode crosswalk and study links, see the [companion index](../lessons-source-2/README.md).
+
 ## Topic map
 
 | Current course lesson | Related Source 2 episode(s) | Relationship and possible use |
@@ -39,12 +41,12 @@ Source 2 is organized as a video episode sequence. Its numbering does not map on
 
 The guides are useful as conceptual outlines and discussion prompts. Some are written with confident claims about product support, architecture, and API behavior. Verify those claims before using them as technical authority. In particular:
 
-- Episode 09's MCP guide presents remote Foundry MCP binding and MCP approval types. The current course already uses Agent Framework MCP adjacent tools differently, so validate the current package API before adapting the sample.
+- Episode 09 presents direct Foundry MCP binding and MCP approval types. The current lessons cover MCP through Foundry tools and approval flows. Treat the direct service API and Agent Framework abstractions as different integration paths, and verify each API before adapting the sample.
 - Episode 13 uses `agent_framework.azure.AzureOpenAIResponseClient`, while the maintained lessons use `agent_framework.foundry.FoundryChatClient`. Treat the episode's imports as an older or incompatible surface until verified.
-- Several Source 2 code folders describe `.env.example` files that are absent from the checked in folder inventory. Their instructions also use historical local absolute paths. Add reproducible setup before presenting them as ready to run.
+- Some Source 2 README files instruct learners to copy `.env.example`, but the code folders do not contain those files. Several also use historical local absolute paths. Add reproducible setup before presenting those samples as ready to run.
 - Source 2 samples frequently configure API keys and broad `DefaultAzureCredential` chains. The maintained lesson pattern is `AzureCliCredential` for predictable local demonstrations. Use the identity pattern appropriate to the target deployment and explain its credential sources.
 - The current course includes versioned project locks. Source 2's `requirements.txt` files do not lock full dependency resolution. Resolve and test an isolated environment before merging code.
 
 ## What was checked
 
-This comparison is based on the checked in filenames, episode guides, and representative MCP, Agent Framework, orchestration, and Foundry IQ README files in Source 2. It does not claim every Source 2 script was run or every cloud feature was checked against the live service.
+This comparison is based on all 26 episode guides and code folder inventories, plus representative MCP, Agent Framework, orchestration, and Foundry IQ samples. It does not claim every Source 2 script was run or every cloud feature was checked against the live service.
