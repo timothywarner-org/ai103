@@ -76,6 +76,8 @@ particular lesson actually covers.
 
 ## 🚀 How to Use This Repo
 
+See the [learning and dependency review](./docs/learning-and-dependencies.md) for lesson exercises, relevant assistant skills, and SDK upgrade notes.
+
 ### What you need first
 
 | Tool | Why | Get it |
